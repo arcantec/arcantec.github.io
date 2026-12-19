@@ -2721,6 +2721,41 @@ html{scroll-padding-bottom:112px}
   .mini-price .val{font-size:.92rem}
   .spec-bar .btn{font-size:.84rem}
 }
+
+/* ===== revisão desktop das fotos (19/12): todas as abas no padrão =====
+   1) Botão verde do aplicativo era um bloco gigante vazio nas abas:
+      flex-basis virava ALTURA na coluna do rodapé da página. Agora é
+      botão normal, mesma altura/largura em todas as telas.
+   2) Barra fixa de especialista cobria o fim do conteúdo (rodapé,
+      CNPJ, cartões): respiro inferior em todas as telas, desktop e
+      celular, para rolar até o fim sem nada escondido atrás dela.
+   3) Letreiro de 10% cortado nas bordas pelo movimento: texto inteiro,
+      parado e centralizado, igual em todas as abas.
+   4) Linha do CNPJ na tela inicial espremia o letreiro: quebra para a
+      própria linha, CNPJ à esquerda e assinatura à direita.
+   5) Ordem de serviço: busca, contador e Limpar numa linha só alinhada;
+      campos com borda e texto de exemplo legíveis. */
+.page-footer .btn-app-install,.hero-actions .btn-app-install{
+  flex:none!important;height:auto;min-height:50px}
+.promo-strip{flex-wrap:wrap}
+.screen,#inicio{padding-bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.promo-ticker{height:auto;min-height:42px;padding:9px 16px;justify-content:center}
+.promo-track{animation:none;width:100%;justify-content:center}
+.promo-track span{white-space:normal;text-align:center;padding:0;text-wrap:balance}
+.promo-track span:not(:first-child){display:none}
+#ordem .os-tools,#catalogo .os-tools{flex-wrap:nowrap;width:100%}
+#ordem .os-tools .search,#catalogo .os-tools .search{flex:1 1 auto;min-width:0}
+.os-count,.os-clear{flex:0 0 auto;white-space:nowrap}
+.field input,.field select,.field textarea,.os-tools .search{border-color:#aebfd4}
+.field ::placeholder,.os-tools .search::placeholder{color:#5b7186;opacity:1}
+@media(max-width:880px){
+  .screen,#inicio{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .promo-ticker{min-height:38px;padding:8px 12px}
+  #ordem .os-tools{flex-wrap:wrap}
+  #ordem .os-tools .search{flex:1 1 100%}
+  #catalogo .os-tools{flex-wrap:wrap}
+  #catalogo .os-tools .search{flex:1 1 100%}
+}
 </style>
 </head>
 <body>
@@ -3760,10 +3795,10 @@ html{scroll-padding-bottom:112px}
           <button type="button" id="authTabLogin" class="on" role="tab" aria-selected="true">Entrar</button>
           <button type="button" id="authTabSignup" role="tab" aria-selected="false">Cadastrar</button>
         </div>
-        <p class="db-status" id="dbStatus" role="status"><i></i><span>Conectando ao sistema Arcantech…</span></p>
+        <p class="db-status" id="dbStatus" role="status"><i></i><span>Preparando seu acesso…</span></p>
         <p class="auth-msg" id="authMsg" role="alert"></p>
         <div id="authForms">
-        <div class="auth-note"><b>Cadastro real, com confirmação de e‑mail.</b> Crie sua conta, confirme pelo link que chega no seu e‑mail e entre com a mesma senha no site e no aplicativo. Recuperação de senha por link temporário. <b>Nunca</b> pedimos CPF, RG ou dados bancários no cadastro comum.</div>
+        <div class="auth-note"><b>Confirme seu e‑mail para ativar a conta.</b> Crie sua conta, confirme pelo link que chega no seu e‑mail e entre com a mesma senha no site e no aplicativo. Recuperação de senha por link temporário. <b>Nunca</b> pedimos CPF, RG ou dados bancários no cadastro comum.</div>
 
         <form id="loginForm">
           <div class="field"><label for="loginEmail">E‑mail</label><input id="loginEmail" type="email" inputmode="email" placeholder="voce@exemplo.com" autocomplete="email"></div>
@@ -6258,11 +6293,11 @@ html{scroll-padding-bottom:112px}
       document.getElementById("loggedEmail").textContent=currentUser.email+" · cupom CLIENTE10 ativo";
       setDbStatus("Conta conectada · site e aplicativo sincronizados",false);
     }else if(!sb){
-      setDbStatus("Sistema indisponível neste navegador — WhatsApp/e-mail imediatos",true);
+      setDbStatus("Acesso indisponível neste navegador — WhatsApp/e-mail imediatos",true);
     }else{
       setDbStatus(dbOnline===false
-        ? "Cadastro e login online · registro também pelo WhatsApp/e-mail"
-        : "Sistema online · cadastro com confirmação de e-mail",dbOnline===false);
+        ? "Mesmo login no site e no aplicativo · registro também pelo WhatsApp/e-mail"
+        : "Mesmo login no site e no aplicativo · confirmação por e-mail",dbOnline===false);
     }
     refreshCatalogLinks(); renderApp(); renderMyLists();
   }
@@ -6358,7 +6393,7 @@ html{scroll-padding-bottom:112px}
     }catch(e){ realtimeChannel=null; }
   }
   function testConnection(){
-    if(!sb){ setDbStatus("Sistema indisponível neste navegador — WhatsApp/e-mail imediatos",true); return; }
+    if(!sb){ setDbStatus("Acesso indisponível neste navegador — WhatsApp/e-mail imediatos",true); return; }
     sb.from("services").select("id,name,price").eq("active",true).limit(100)
     .then(function(res){
       if(res.error){ dbOnline=false; }
@@ -6483,7 +6518,7 @@ html{scroll-padding-bottom:112px}
       if(desc) setAuthMsg("O link do e-mail não funcionou ("+desc.replace(/\+/g," ")+"). Peça um novo em “Esqueci minha senha” ou “Reenviar confirmação”.");
     }
   }else{
-    setDbStatus("Sistema indisponível neste navegador — WhatsApp/e-mail imediatos",true);
+    setDbStatus("Acesso indisponível neste navegador — WhatsApp/e-mail imediatos",true);
   }
   testConnection();
   applyAuthUI();
