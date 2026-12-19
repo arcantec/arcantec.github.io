@@ -728,6 +728,64 @@ main{height:calc(100dvh - var(--top) - var(--ticker) - var(--bottom))}
   .eagle-btn img,.badge i{animation:none}
   *{transition-duration:.01ms!important}
 }
+
+/* ===== revisão CEO: margens, alinhamento e nada sobrepondo ===== */
+/* menu superior: uma linha só, todos os itens proporcionais */
+.top-in{width:min(1380px,100% - 28px);gap:10px}
+.brand{flex:0 0 auto}
+.menu{flex:1 1 auto;justify-content:center;min-width:0}
+.menu button{white-space:nowrap;padding:10px 9px;font-size:.9rem}
+.top-cta{flex:0 0 auto;gap:8px}
+.top-cta .btn{white-space:nowrap;padding:9px 16px}
+.top-cta .btn .sub{white-space:nowrap}
+@media(max-width:1340px){
+  .menu button{padding:10px 6px;font-size:.83rem}
+  .top-cta .btn{padding:9px 13px;font-size:.92rem}
+  .top-cta .btn .sub{display:none}
+  .brand img{height:34px}
+}
+/* faixa inferior reservada: indicador e pontos nunca sobrepõem o conteúdo */
+.screen{padding-bottom:66px}
+#inicio{padding-bottom:0}
+.hero-grid{padding-bottom:64px}
+#catalogo,#ordem{padding-bottom:62px}
+.screen-name{left:20px;bottom:16px;background:rgba(16,10,36,.72);border:1px solid var(--line);
+  border-radius:999px;padding:7px 14px;backdrop-filter:blur(6px)}
+.dots{right:16px;bottom:12px;background:rgba(16,10,36,.72);border:1px solid var(--line);
+  border-radius:999px;padding:2px 10px;backdrop-filter:blur(6px)}
+@media(max-width:1180px){.arrow-nav{display:none}}
+/* aplicativo: sem caixa dentro de caixa */
+.feat div div{display:block;background:none;border:0;padding:0;border-radius:0}
+/* catálogo: imagem inteira dentro da moldura, sem corte */
+.cat .ph img{width:100%;height:100%;object-fit:contain}
+@media(max-width:880px){
+  /* menu inferior: todos os rótulos dentro da margem */
+  .bottombar{padding-inline:4px}
+  .bottombar button{min-width:0;padding:6px 0;font-size:.62rem;letter-spacing:-.01em;white-space:nowrap}
+  .screen{padding-bottom:34px}
+  .hero-grid{padding-bottom:26px}
+  #catalogo,#ordem{padding-bottom:16px}
+  /* catálogo no celular: mais vitrine, menos cabeçalho */
+  #catalogo .sec-head p{display:none}
+  #catalogo .sec-head{margin-bottom:6px}
+  .cat-note{line-height:1.35;font-size:.8rem}
+  #catalogo .next-row .btn,#ordem .next-row .btn{min-height:46px}
+}
+
+/* primeira tela inteira na altura da janela, sem corte na base */
+@media(min-width:881px){
+  .hero-grid{gap:34px;padding:16px 0 60px}
+  .eagle-btn img{height:84px}
+  .eagle-btn .name{font-size:1.55rem}
+  .badge{margin-top:10px}
+  .hero-grid h1{font-size:clamp(1.9rem,3.6vw,2.85rem);margin:11px 0 9px}
+  .hero-grid .lead{font-size:1.05rem}
+  .cta-row{margin-top:18px}
+  .hero-meta{margin-top:14px}
+  .price-panel{padding:18px}
+  .price-panel>p{margin-bottom:12px}
+  .mini-price{padding:11px 14px;margin-bottom:9px}
+}
 </style>
 </head>
 <body>
