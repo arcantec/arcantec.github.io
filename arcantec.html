@@ -2644,6 +2644,71 @@ p,li,small,.foot-mini,td,th{text-wrap:pretty}
   .entry-btn:hover{transform:none}
 }
 @media(prefers-reduced-motion:reduce){.entry-btn{transition:none}.entry-btn:hover{transform:none}}
+
+/* ===== revisão das fotos do celular (19/12): padrão único, sem estourar =====
+   Foto 1: "Indique e ganhe" e "08:00 às 18:00" numa linha só, mesmo
+   tamanho/altura dos outros selos; seta flutuante fora do celular.
+   Foto 2: rodapé em colunas iguais (minmax 0), nada vazando à direita,
+   Central de ajuda em largura total no celular.
+   Foto 3: preço nunca quebra ("+ R$ 299/mês" e "Sob consulta" inteiros);
+   atalhos escuros com ícone e rótulo alinhados na mesma altura.
+   Foto 4: nenhum acesso interno exposto — Gestão só logado (hidden
+   garantido) e campo Usuário vazio para a empresa/cliente.
+   Barra inferior: respiro no fim de cada tela para nunca cobrir o
+   último conteúdo (rodapé, CNPJ, assinatura). */
+#masterNavBtn[hidden]{display:none!important}
+html{scroll-padding-bottom:112px}
+.screen,#inicio{scroll-padding-bottom:112px}
+.proof{grid-template-columns:repeat(4,minmax(0,1fr))}
+.proof-item{min-width:0}
+.proof-item b{display:flex;align-items:center;justify-content:center;
+  white-space:nowrap;text-wrap:nowrap;line-height:1.15;min-height:2.6rem;width:100%}
+.proof-item p{flex:1 1 auto;max-width:none}
+.mini-price{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center}
+.mini-price .val{white-space:nowrap;max-width:none;flex:none;margin-left:0}
+.mini-price .val small{white-space:nowrap}
+.quickbar{grid-template-columns:repeat(4,minmax(0,1fr))}
+.quickbar button{justify-content:flex-start;min-width:0}
+.quickbar button span{display:flex;align-items:flex-start;justify-content:center;
+  text-align:center;text-wrap:balance;line-height:1.25;min-height:2.5em;width:100%}
+.quickbar svg{flex:0 0 auto}
+.megafoot-grid>div{min-width:0}
+.megafoot ul button,.megafoot ul a{display:block;width:100%;overflow-wrap:break-word}
+.megafoot ul a[href^="mailto:"]{overflow-wrap:anywhere}
+@media(max-width:980px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:880px){
+  .proof{padding:12px;gap:10px}
+  .proof-item{padding:16px 9px 13px}
+  .proof-item b{font-size:1.55rem;min-height:2.15rem}
+  .proof-item--referral b,.proof-item--hours b{font-size:clamp(.98rem,4.55vw,1.22rem)}
+  .proof-item--hours b span{font-size:.82em;margin-inline:.2em}
+  .proof-item p{font-size:.86rem;line-height:1.45}
+  .mini-price{gap:9px;padding:11px 12px}
+  .mini-price .tagp{font-size:.6rem;padding:4px 7px;letter-spacing:.03em}
+  .mini-price b{font-size:.88rem;line-height:1.3}
+  .mini-price .val{font-size:.98rem;line-height:1.25}
+  .mini-price .val small{font-size:.7rem}
+  .quickbar{padding:12px 6px}
+  .quickbar button{font-size:.72rem;min-height:74px;padding:8px 2px;gap:7px}
+  .megafoot{padding:22px 18px;margin-bottom:8px}
+  .megafoot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}
+  .megafoot-grid>div:first-child,.megafoot-grid>div:nth-child(4){grid-column:1/-1}
+  .megafoot h3{text-wrap:balance}
+  .megafoot ul{gap:7px}
+  .megafoot ul button,.megafoot ul a{font-size:.92rem;line-height:1.4;padding:4px 0}
+  .back-top{display:none!important}
+  .spec-bar{width:calc(100vw - 20px);gap:8px;padding:9px}
+  .spec-bar .btn{flex:1 1 0;min-width:0;white-space:nowrap;padding:10px 6px;font-size:.88rem}
+  .screen,#inicio{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media(max-width:380px){
+  .proof-item--referral b,.proof-item--hours b{font-size:.95rem}
+  .mini-price{gap:7px;padding:10px}
+  .mini-price .tagp{font-size:.56rem;padding:4px 6px}
+  .mini-price b{font-size:.84rem}
+  .mini-price .val{font-size:.92rem}
+  .spec-bar .btn{font-size:.84rem}
+}
 </style>
 </head>
 <body>
@@ -2833,13 +2898,13 @@ p,li,small,.foot-mini,td,th{text-wrap:pretty}
       </div>
       <div class="proof-item proof-item--referral">
         <span class="proof-medal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11h16v2.6H4zM6 13.6V20h12v-6.4M12 11v9"/><path d="M12 11c-3.8 0-5-1.5-5-3s1.2-2.9 2.7-2.9C11.4 5.1 12 7.9 12 11Zm0 0c3.8 0 5-1.5 5-3s-1.2-2.9-2.7-2.9C12.6 5.1 12 7.9 12 11Z"/></svg></span>
-        <b>Indique&nbsp;<span>e ganhe</span></b>
+        <b>Indique&nbsp;<span>e&nbsp;ganhe</span></b>
         <p>recompensa por cliente indicado que fechar site ou aplicativo</p>
         <span class="proof-chip"><span>R$&nbsp;100 a R$&nbsp;200</span></span>
       </div>
       <div class="proof-item proof-item--hours">
         <span class="proof-medal" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.4 2"/></svg></span>
-        <b>08:00 <span>às</span> 18:00</b>
+        <b>08:00&nbsp;<span>às</span>&nbsp;18:00</b>
         <p>de segunda a sexta‑feira</p>
         <span class="proof-chip"><span>Salvador e Lauro de&nbsp;Freitas</span></span>
       </div>
