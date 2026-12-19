@@ -344,6 +344,19 @@ main{position:relative;z-index:1;height:calc(100dvh - var(--top) - var(--bottom)
 .contact-card .mail-ico{flex:0 0 auto;width:52px;height:52px;border-radius:15px;display:grid;place-items:center;
   background:linear-gradient(140deg,var(--purple),var(--blue))}
 .contact-card .mail-ico svg{width:27px;height:27px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pix-card{display:flex;gap:15px;align-items:center;background:rgba(50,188,173,.14);border:1px solid rgba(50,188,173,.6);
+  border-radius:18px;padding:17px 19px;margin-bottom:16px}
+.pix-card .pix-ico{flex:0 0 auto;width:52px;height:52px;border-radius:15px;display:grid;place-items:center;
+  background:linear-gradient(140deg,#0e8f81,#32bcad)}
+.pix-card .pix-ico svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pix-card .pix-tx{flex:1;min-width:0}
+.pix-card b{font-family:Sora,sans-serif;font-size:1.08rem;display:block;overflow-wrap:anywhere}
+.pix-card .pix-key{color:#99f6e4;font-weight:800;overflow-wrap:anywhere}
+.pix-card p{color:#ccfbf1;font-size:.9rem;margin-top:3px}
+.pix-copy{flex:0 0 auto;min-height:50px;padding:11px 18px;border-radius:13px;border:0;color:#fff;font-weight:800;
+  background:linear-gradient(120deg,#0e8f81,#32bcad);box-shadow:0 10px 24px rgba(14,143,129,.35)}
+.pix-copy:hover{filter:brightness(1.12)} .pix-copy:active{transform:scale(.98)}
+@media(max-width:560px){.pix-card{flex-wrap:wrap}.pix-copy{flex:1 1 100%}}
 .faq{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:11px}
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:4px 19px}
 .faq summary{font-weight:800;cursor:pointer;padding:13px 0;min-height:44px}
@@ -587,6 +600,7 @@ main{position:relative;z-index:1;height:calc(100dvh - var(--top) - var(--bottom)
         <span>✓ MEI, ME · pequeno, médio e grande porte</span>
         <span>🔒 Coleta mínima de dados · LGPD</span>
         <a href="mailto:arcantec.tecnologia@gmail.com?subject=Solicita%C3%A7%C3%A3o%20de%20or%C3%A7amento%20%E2%80%94%20Arcantec">✉ Orçamento por e-mail: arcantec.tecnologia@gmail.com</a>
+        <span>💠 Pagamento antecipado via Pix · chave celular: (71) 99600-2420</span>
       </div>
     </div>
 
@@ -670,7 +684,7 @@ main{position:relative;z-index:1;height:calc(100dvh - var(--top) - var(--bottom)
     <div class="steps" aria-label="Como funciona">
       <div class="step"><b class="num">1</b><div><b>Você chama</b><p>No WhatsApp, das 8h às 18h</p></div></div>
       <div class="step"><b class="num">2</b><div><b>Diagnóstico</b><p>Preço fechado antes de começar</p></div></div>
-      <div class="step"><b class="num">3</b><div><b>Serviço registrado</b><p>Ordem de serviço, sem surpresa</p></div></div>
+      <div class="step"><b class="num">3</b><div><b>Pagamento antecipado via Pix</b><p>Chave celular (71) 99600-2420 · confira o beneficiário e envie o comprovante</p></div></div>
       <div class="step"><b class="num">4</b><div><b>Entrega testada</b><p>E suporte depois do serviço</p></div></div>
     </div>
     <div class="next-row">
@@ -863,7 +877,7 @@ main{position:relative;z-index:1;height:calc(100dvh - var(--top) - var(--bottom)
       </article>
     </div>
     <div class="price-note">
-      <b>Plano completo gerenciado, sem surpresa:</b> 50% de entrada e 50% na entrega funcionando. A mensalidade cobre a gestão de tudo — site, aplicativo, servidor, domínio, e-mail, atualizações, backup e suporte. Você não contrata hospedagem, não renova domínio, não configura e-mail: <b>a Arcantec gerencia de tudo para você</b>, e os custos do plano são combinados no orçamento, antes de fechar.
+      <b>Plano completo gerenciado, sem surpresa:</b> pagamento antecipado via Pix pela chave celular <b>(71) 99600-2420</b> — confira o nome do beneficiário antes de pagar e envie o comprovante; o serviço começa após a confirmação. 50% de entrada e 50% na entrega funcionando. A mensalidade cobre a gestão de tudo — site, aplicativo, servidor, domínio, e-mail, atualizações, backup e suporte. Você não contrata hospedagem, não renova domínio, não configura e-mail: <b>a Arcantec gerencia de tudo para você</b>, e os custos do plano são combinados no orçamento, antes de fechar.
     </div>
     <div class="referral-strip">
       <span class="tx">🎁 <b>Indique e ganhe de R$ 100 a R$ 200:</b> indicou um cliente que fechou site ou aplicativo, com o serviço entregue e pago? Você recebe conforme o plano contratado. Sem spam, só indicação de quem você conhece.</span>
@@ -992,8 +1006,8 @@ main{position:relative;z-index:1;height:calc(100dvh - var(--top) - var(--bottom)
       </article>
       <article class="trust-card">
         <span class="seal">✓ Pagamento claro</span>
-        <h3>Pix ou transferência, 50% + 50%</h3>
-        <p>Site e aplicativo: 50% de entrada e 50% na entrega funcionando. Serviços e equipamentos: forma e prazo combinados no orçamento, antes de começar. Cartão e parcelamento só quando confirmados por escrito no orçamento — nunca informe dados do cartão neste site ou por mensagem.</p>
+        <h3>Pagamento antecipado via Pix</h3>
+        <p>Chave Pix (celular/WhatsApp): <strong style="color:#99f6e4;overflow-wrap:anywhere">(71) 99600-2420</strong>. O pagamento é solicitado e confirmado antes de qualquer operação; site e aplicativo: 50% de entrada e 50% na entrega funcionando. Antes de pagar, confira o nome do beneficiário no seu banco e, depois, envie o comprovante. Cartão e parcelamento só quando confirmados por escrito no orçamento — nunca informe dados do cartão neste site ou por mensagem.</p>
       </article>
       <article class="trust-card">
         <span class="seal">🔒 LGPD · coleta mínima</span>
@@ -1091,7 +1105,7 @@ main{position:relative;z-index:1;height:calc(100dvh - var(--top) - var(--bottom)
             <li>Orçamento aprovado vale pelo prazo nele indicado; depois disso, pode ser recotado.</li>
           </ul>
           <h4>3. Pagamento</h4>
-          <p>Site e aplicativo: 50% de entrada para começar e 50% na entrega funcionando, mais a mensalidade do plano gerenciado. Serviços e equipamentos: forma combinada no orçamento. Aceitamos Pix e transferência; cartão e parcelamento apenas quando confirmados por escrito no orçamento. Nunca informe dados de cartão neste site.</p>
+          <p>O pagamento é solicitado e confirmado antes de qualquer operação. Pagamento antecipado via Pix pela chave celular <strong>(71) 99600-2420</strong>: antes de pagar, confira o nome do beneficiário exibido pelo seu banco e, se divergir do informado no orçamento, não pague e avise a Arcantec; depois de pagar, envie o comprovante pelo WhatsApp ou e-mail. Site e aplicativo: 50% de entrada para começar e 50% na entrega funcionando, mais a mensalidade do plano gerenciado. Cartão e parcelamento apenas quando confirmados por escrito no orçamento. Nunca informe dados de cartão neste site.</p>
           <h4>4. Garantia</h4>
           <p>Prazo e cobertura da garantia do serviço constam no orçamento/ordem de serviço. Dentro do prazo, se o mesmo defeito voltar por falha do serviço prestado, a reavaliação é sem novo custo de diagnóstico. A garantia não cobre mau uso, dano por líquido/queda, vírus ou alterações feitas por terceiros depois da entrega, nem peças com garantia própria do fabricante — nesses casos, orientamos você sobre o acionamento. Direitos legais do consumidor permanecem garantidos.</p>
           <h4>5. Atendimento</h4>
@@ -1211,6 +1225,15 @@ main{position:relative;z-index:1;height:calc(100dvh - var(--top) - var(--bottom)
           <span><b>Solicite orçamento por e-mail: arcantec.tecnologia@gmail.com</b>
           <span>Toque para abrir seu e-mail já com o assunto preenchido · atendimento das 8h às 18h</span></span>
         </a>
+        <div class="pix-card" aria-label="Pagamento antecipado via Pix">
+          <span class="pix-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 21 12 12 21 3 12Z"/><path d="M12 8.5 15.5 12 12 15.5 8.5 12Z"/></svg></span>
+          <div class="pix-tx">
+            <b>Pagamento antecipado via Pix</b>
+            <p>Chave Pix (celular/WhatsApp): <span class="pix-key">(71) 99600-2420</span></p>
+            <p>O pagamento é solicitado e confirmado <b style="display:inline;font-family:Manrope,sans-serif;font-size:.9rem">antes de qualquer operação</b>. Antes de pagar, confira o nome do beneficiário exibido pelo seu banco: se não conferir com o informado no orçamento, não pague e chame a gente no WhatsApp. Depois de pagar, envie o comprovante pelo WhatsApp ou e-mail para liberarmos o serviço.</p>
+          </div>
+          <button class="pix-copy" id="copyPix" type="button">Copiar chave Pix</button>
+        </div>
         <div class="msg-preview" id="msgPreview" aria-live="polite"></div>
         <div class="quote-actions">
           <a class="btn btn-wa is-disabled" id="sendQuote" target="_blank" rel="noopener" href="#" aria-disabled="true">Enviar orçamento no WhatsApp →</a>
@@ -1225,11 +1248,11 @@ main{position:relative;z-index:1;height:calc(100dvh - var(--top) - var(--bottom)
     <div class="faq">
       <details><summary>Já dá para baixar o aplicativo?</summary><p>Ainda não. O botão “Baixar aplicativo” fica desabilitado, em breve, até ele estar 100% operacional e sincronizado online. Por enquanto você testa a demonstração offline aqui no site e solicita o seu aplicativo pelo WhatsApp (71) 99600-2420.</p></details>
       <details><summary>A demonstração funciona sem internet?</summary><p>Sim, a demonstração aqui do site funciona offline para você conhecer as telas. A sincronização online ainda está em preparação e não está ativa — quando ficar pronta, o download será liberado.</p></details>
-      <details><summary>Como é o pagamento?</summary><p>50% de entrada para começar e 50% na entrega funcionando. A mensalidade cobre a gestão completa: servidor, domínio, e-mail, atualizações, backup e suporte.</p></details>
+      <details><summary>Como é o pagamento?</summary><p>Pagamento antecipado via Pix, solicitado e confirmado antes de qualquer operação. Chave Pix (celular/WhatsApp): (71) 99600-2420 — confira o nome do beneficiário antes de pagar e envie o comprovante pelo WhatsApp ou e-mail. Site e aplicativo: 50% de entrada para começar e 50% na entrega funcionando; a mensalidade cobre a gestão completa: servidor, domínio, e-mail, atualizações, backup e suporte.</p></details>
       <details><summary>Vocês gerenciam tudo mesmo? E o domínio e o e-mail?</summary><p>Sim: no plano completo a Arcantec gerencia site, aplicativo, servidor, domínio e e-mail profissional (ex.: contato@suaempresa.com.br) — criação, configuração, renovação, atualizações e suporte. Você não se preocupa com nada técnico; os custos do plano são combinados no orçamento, antes de fechar, sem custo escondido.</p></details>
       <details><summary>Atendem onde e em que horário?</summary><p>Das 8h às 18h pelo WhatsApp (71) 99600-2420. Presencial em Salvador e Lauro de Freitas, com agendamento, e remoto para suporte, site e aplicativo em qualquer lugar do Brasil.</p></details>
       <details><summary>O serviço tem garantia?</summary><p>Sim: prazo e cobertura vão escritos no orçamento/ordem de serviço antes de fechar. Se o mesmo problema voltar por falha do serviço dentro do prazo, a reavaliação é sem novo custo de diagnóstico. Peças seguem também a garantia do fabricante/distribuidor, informada na compra.</p></details>
-      <details><summary>Quais as formas de pagamento?</summary><p>Pix ou transferência. Site e aplicativo: 50% de entrada e 50% na entrega funcionando, mais a mensalidade do plano gerenciado. Cartão e parcelamento só quando confirmados por escrito no orçamento — e nunca informe dados do cartão neste site.</p></details>
+      <details><summary>Quais as formas de pagamento?</summary><p>Pagamento antecipado via Pix pela chave celular (71) 99600-2420, antes de qualquer operação. Confira o nome do beneficiário no seu banco antes de confirmar e envie o comprovante depois de pagar. Site e aplicativo: 50% de entrada e 50% na entrega funcionando, mais a mensalidade do plano gerenciado. Cartão e parcelamento só quando confirmados por escrito no orçamento — e nunca informe dados do cartão neste site. Para solicitar orçamento por e-mail: arcantec.tecnologia@gmail.com.</p></details>
       <details><summary>Vocês pedem CPF ou documento no site?</summary><p>Não. Por segurança e pela LGPD, este site nunca pede CPF, RG, senha, foto de documento nem dados bancários. Para orçar, bastam nome/empresa, cidade e descrição do serviço. Se algum documento for indispensável para contrato ou nota, ele é pedido depois, fora do site, com a finalidade explicada.</p></details>
       <details><summary>O que vocês fazem com meus dados?</summary><p>Usamos só para responder seu orçamento, executar o serviço e cumprir obrigações legais. Não vendemos dados nem usamos para publicidade de terceiros, e não publicamos nome, foto ou depoimento de cliente sem autorização expressa. Você pode pedir acesso, correção ou exclusão pelo canal de privacidade na tela Confiança.</p></details>
       <details><summary>Como funciona o Indique e Ganhe?</summary><p>Você indica alguém que conhece; a pessoa informa seu nome no campo “Quem indicou você” ao pedir o orçamento. Se ela fechar contrato de site/aplicativo, com o serviço entregue e totalmente pago, você ganha R$ 100 (Presença), R$ 150 (Site + Aplicativo) ou R$ 200 (Completo), via Pix em até 5 dias úteis após o recebimento total. Sem spam e sem passar dados de terceiros — regras completas na tela Confiança.</p></details>
@@ -1243,7 +1266,7 @@ main{position:relative;z-index:1;height:calc(100dvh - var(--top) - var(--bottom)
       <div class="preco">a partir de R$ 49/mês<small>valor de referência · sem compromisso</small></div>
       <a class="btn btn-grad btn-sm wa" target="_blank" rel="noopener" data-msg="Olá, Arcantec! Tenho interesse no espaço ANUNCIE AQUI / Destaque sua marca no site. Pode me passar como funciona e os valores?">Quero anunciar minha marca</a>
     </div>
-    <p class="foot-mini">Arcantec · Destaque sua empresa com seu site e seu aplicativo · Plano completo gerenciado: site, aplicativo, servidor, domínio e e-mail cuidados pela Arcantec — para MEI, ME e empresas de pequeno, médio e grande porte · Certificação Cisco CCNA · Atendimento das 8h às 18h, presencial em Salvador e Lauro de Freitas e remoto para todo o Brasil, pelo WhatsApp (71) 99600-2420 ou pelo e-mail <a href="mailto:arcantec.tecnologia@gmail.com?subject=Solicita%C3%A7%C3%A3o%20de%20or%C3%A7amento%20%E2%80%94%20Arcantec" style="color:#c4b5fd;font-weight:800;overflow-wrap:anywhere">arcantec.tecnologia@gmail.com</a></p>
+    <p class="foot-mini">Arcantec · Destaque sua empresa com seu site e seu aplicativo · Plano completo gerenciado: site, aplicativo, servidor, domínio e e-mail cuidados pela Arcantec — para MEI, ME e empresas de pequeno, médio e grande porte · Certificação Cisco CCNA · Atendimento das 8h às 18h, presencial em Salvador e Lauro de Freitas e remoto para todo o Brasil, pelo WhatsApp (71) 99600-2420 ou pelo e-mail <a href="mailto:arcantec.tecnologia@gmail.com?subject=Solicita%C3%A7%C3%A3o%20de%20or%C3%A7amento%20%E2%80%94%20Arcantec" style="color:#c4b5fd;font-weight:800;overflow-wrap:anywhere">arcantec.tecnologia@gmail.com</a> · Pagamento antecipado via Pix · chave celular (71) 99600-2420 — confira o nome do beneficiário antes de pagar e envie o comprovante</p>
     <nav class="legal-links" aria-label="Documentos legais">
       <button type="button" data-legal="privacidade">Política de Privacidade (LGPD)</button>
       <button type="button" data-legal="termos">Termos de Uso</button>
@@ -1502,9 +1525,17 @@ main{position:relative;z-index:1;height:calc(100dvh - var(--top) - var(--bottom)
     setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
   }
   function copyText(text,ok){
+    function fallback(){
+      var ta=document.createElement("textarea"); ta.value=text; ta.setAttribute("readonly","");
+      ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand("copy"); toast(ok); }
+      catch(e){ toast("Não consegui copiar — selecione o texto manualmente"); }
+      ta.remove();
+    }
     if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){toast(ok);},function(){toast("Não consegui copiar — selecione o texto manualmente");});
-    } else toast("Copiar não disponível neste navegador");
+      navigator.clipboard.writeText(text).then(function(){toast(ok);},fallback);
+    } else fallback();
   }
   document.getElementById("exportBtn").addEventListener("click",function(){
     download("arcantec-ordens.json",JSON.stringify({exportadoEm:new Date().toISOString(),ordens:orders},null,2),"application/json");
@@ -1568,6 +1599,7 @@ main{position:relative;z-index:1;height:calc(100dvh - var(--top) - var(--bottom)
   sendQuote.addEventListener("click",function(e){ if(!requireQuoteConsent()) e.preventDefault(); });
   sendQuoteEmail.addEventListener("click",function(e){ if(!requireQuoteConsent()) e.preventDefault(); });
   syncQuoteConsent();
+  document.getElementById("copyPix").addEventListener("click",function(){ copyText("+5571996002420","Chave Pix copiada: (71) 99600-2420 — confira o nome do beneficiário antes de pagar"); });
   document.getElementById("copyQuote").addEventListener("click",function(){ if(requireQuoteConsent()) copyText(quoteText(),"Mensagem copiada — cole no WhatsApp ou no e-mail da Arcantec"); });
   document.getElementById("downloadQuote").addEventListener("click",function(){ if(requireQuoteConsent()){ download("orcamento-arcantec.txt",quoteText(),"text/plain"); toast("Pedido de orçamento baixado"); } });
 
