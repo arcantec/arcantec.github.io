@@ -1013,6 +1013,16 @@ main{height:calc(100dvh - var(--top) - var(--ticker) - var(--cookiebar,0px) - va
   .mini-price .val{font-size:.94rem}
   .ticker{font-size:.8rem}
 }
+
+/* ===== catálogo livre, tipo Mercado Livre/Shopee =====
+   A lista NÃO fica em pop-up nem presa numa caixa de rolagem interna:
+   a tela inteira do catálogo sobe e desce, com os 55 itens em grade.
+   Só o aviso de informações vem como pop-up na frente; depois do OK
+   ou do X, o catálogo fica livre, sem nada fixo sobrepondo os produtos. */
+#catalogo.on{display:block}
+#catalogo>.wrap{display:block;min-height:0;margin-block:0}
+#catalogo .cat-scroll{overflow:visible;max-height:none;padding:4px 2px 10px}
+body.modal-open{overflow:hidden}
 </style>
 </head>
 <body>
@@ -1215,10 +1225,10 @@ main{height:calc(100dvh - var(--top) - var(--ticker) - var(--cookiebar,0px) - va
     <div class="sec-head">
       <p class="kicker">Catálogo Arcantec</p>
       <h2>Equipamento certo, já funcionando</h2>
-      <p>Preços de referência do catálogo Arcantec. Toque num item e peça o orçamento no WhatsApp — confirmamos modelo, disponibilidade, prazo, frete e valor final antes de encomendar.</p>
+      <p>Role a tela para ver os 55 itens e toque num produto para pedir o orçamento.</p>
     </div>
     <div class="os-tools"><input class="search" id="catSearch" type="search" placeholder="Buscar produto: SSD, roteador, câmera…" aria-label="Buscar produto"><span class="os-count" id="catCount"></span></div>
-    <div class="cat-scroll" tabindex="0" role="region" aria-label="Produtos do catálogo — deslize para ver todos">
+    <div class="cat-scroll" role="region" aria-label="Produtos do catálogo — role a tela para ver todos os 55 itens">
     <div class="cat-grid" id="catGrid"></div>
     </div>
     <div class="next-row">
@@ -1971,6 +1981,7 @@ main{height:calc(100dvh - var(--top) - var(--ticker) - var(--cookiebar,0px) - va
     <h2 id="catalogModalTitle">Antes de ver o catálogo</h2>
     <p style="text-align:center">Rapidinho, para você comprar sem surpresa:</p>
     <ul class="info-list">
+      <li><span class="dot"></span><span><b>Todo pedido ou solicitação será analisado</b> pela Arcantec antes da confirmação — nada é encomendado ou cobrado sem a sua aprovação do orçamento final.</span></li>
       <li><span class="dot"></span><span><b>Preço de referência:</b> confirme modelo, disponibilidade, prazo, frete e valor final no orçamento pelo WhatsApp ou e-mail.</span></li>
       <li><span class="dot"></span><span><b>Só encomendamos após o pagamento antecipado confirmado</b> via Pix pela chave celular (71) 99600-2420 — confira o nome do beneficiário e envie o comprovante.</span></li>
       <li><span class="dot"></span><span><b>Cliente cadastrado tem 10% de desconto</b> em equipamentos e serviços — cupom não cumulativo, aplicado e confirmado no orçamento.</span></li>
@@ -2089,6 +2100,7 @@ main{height:calc(100dvh - var(--top) - var(--ticker) - var(--cookiebar,0px) - va
   document.addEventListener("keydown",function(e){
     var t=e.target.tagName;
     if(t==="INPUT"||t==="TEXTAREA"||t==="SELECT") return;
+    if(document.querySelector(".modal-back.show")) return;
     if(e.key==="ArrowRight") show(cur+1);
     if(e.key==="ArrowLeft") show(cur-1);
   });
@@ -2164,16 +2176,18 @@ main{height:calc(100dvh - var(--top) - var(--ticker) - var(--cookiebar,0px) - va
   /* pop-up de informações do catálogo: aparece ao entrar, OK libera a tela */
   function openCatalogInfo(){
     if(catalogInfoSeen) return;
-    catalogInfoSeen=true;
     var m=document.getElementById("catalogModal");
     if(!m) return;
+    catalogInfoSeen=true;
     m.hidden=false; m.classList.add("show");
+    document.body.classList.add("modal-open");
     document.getElementById("catalogModalOk").focus();
   }
   function closeCatalogInfo(){
     var m=document.getElementById("catalogModal");
     if(!m) return;
     m.classList.remove("show"); m.hidden=true;
+    document.body.classList.remove("modal-open");
     var h=document.querySelector("#catalogo .sec-head h2");
     if(h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
   }
