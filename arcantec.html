@@ -515,6 +515,65 @@ main{position:relative;z-index:1;height:calc(100dvh - var(--top) - var(--bottom)
 .referral-strip .tx{flex:1;min-width:250px}
 .referral-strip b{color:#fde68a}
 
+
+/* ===== letreiro, área do cliente e pop-up de cadastro ===== */
+:root{--ticker:38px}
+main{height:calc(100dvh - var(--top) - var(--ticker) - var(--bottom))}
+.ticker{position:relative;z-index:59;height:var(--ticker);overflow:hidden;display:flex;align-items:center;
+  background:linear-gradient(100deg,var(--red),var(--purple) 42%,var(--blue) 78%,#475569);
+  border-bottom:1px solid rgba(255,255,255,.35);color:#fff;font-weight:800;font-size:.92rem}
+.ticker-track{display:flex;width:max-content;animation:tickerMove 26s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{white-space:nowrap;padding-right:56px}
+.ticker-track b{color:#fde68a}
+@keyframes tickerMove{to{transform:translateX(-50%)}}
+.client-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:start}
+.client-panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;backdrop-filter:blur(6px)}
+.client-panel h3{font-size:1.2rem;margin-bottom:7px}
+.client-panel>p{color:var(--muted);font-size:.94rem;margin-bottom:15px}
+.benefit-list{display:grid;gap:10px;margin:16px 0}
+.benefit-list div{display:flex;gap:11px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.benefit-list b{color:#7ee2a8}
+.benefit-list p{color:var(--muted);font-size:.91rem}
+.coupon{border:2px dashed rgba(253,230,138,.75);border-radius:18px;padding:17px;text-align:center;
+  background:linear-gradient(120deg,rgba(225,29,46,.2),rgba(123,31,162,.24),rgba(37,99,235,.2))}
+.coupon .pct{font-family:Sora,sans-serif;font-size:2.15rem;font-weight:800;color:#fde68a;line-height:1}
+.coupon p{color:#efe9ff;font-size:.9rem;margin-top:7px}
+.auth-tabs{display:flex;background:rgba(16,10,36,.75);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:16px}
+.auth-tabs button{flex:1;min-height:47px;border:0;border-radius:11px;background:transparent;color:#c9c2e0;font-weight:800}
+.auth-tabs button.on{background:var(--grad);color:#fff}
+.auth-note{background:rgba(245,158,11,.13);border:1px solid rgba(245,158,11,.55);border-radius:14px;padding:13px 15px;
+  color:#fef3c7;font-size:.9rem;margin-bottom:15px}
+.auth-note b{color:#fde68a}
+.auth-links{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+.auth-links button{background:none;border:0;color:#c4b5fd;font-weight:800;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:8px 5px}
+.security-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:18px}
+.security-card{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:17px;padding:17px}
+.security-card h3{font-size:1rem;margin-bottom:6px}
+.security-card p{color:var(--muted);font-size:.9rem}
+.no-signup{width:100%;margin-top:14px}
+.modal-back{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:18px;
+  background:rgba(8,4,20,.78);backdrop-filter:blur(6px)}
+.modal-back.show{display:flex}
+.modal{width:min(520px,100%);max-height:calc(100dvh - 36px);overflow-y:auto;border-radius:24px;padding:27px;text-align:center;
+  border:1.5px solid rgba(240,171,252,.65);box-shadow:var(--shadow);
+  background:linear-gradient(165deg,#2b0714,#2e1065 48%,#172554 82%,#334155)}
+.modal .pct{font-family:Sora,sans-serif;font-size:3rem;font-weight:800;color:#fde68a;line-height:1}
+.modal h2{font-size:1.55rem;margin:10px 0 9px}
+.modal p{color:#e6e2f2}
+.modal .fine{color:#c9c2e0;font-size:.86rem;margin-top:12px}
+.modal-actions{display:grid;gap:11px;margin-top:20px}
+@media(max-width:1120px){.menu button{padding:11px 5px;font-size:.8rem}}
+@media(max-width:880px){
+  .client-grid{grid-template-columns:1fr}
+  .security-grid{grid-template-columns:1fr}
+  .client-panel{padding:19px 16px}
+  .ticker{font-size:.84rem}
+  .bottombar{grid-template-columns:repeat(7,1fr)}
+  .bottombar button{font-size:.6rem}
+}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+
 /* ===== barra inferior (celular) ===== */
 .bottombar{display:none}
 @media(max-width:1120px){
@@ -614,8 +673,8 @@ main{position:relative;z-index:1;height:calc(100dvh - var(--top) - var(--bottom)
   #ordem .next-row{flex-wrap:nowrap;gap:9px}
   #ordem .next-row .sp{display:none}
   #ordem .next-row .btn{flex:1;min-height:48px;padding:10px 8px;font-size:.9rem}
-  .bottombar{grid-template-columns:repeat(6,1fr)}
-  .bottombar button{font-size:.66rem}
+  .bottombar{grid-template-columns:repeat(7,1fr)}
+  .bottombar button{font-size:.6rem}
   .monte-grid{grid-template-columns:1fr;gap:18px}
   .monte-photo img{height:230px}
   .plan-grid{grid-template-columns:1fr;gap:26px}
@@ -660,6 +719,7 @@ main{position:relative;z-index:1;height:calc(100dvh - var(--top) - var(--bottom)
       <button type="button" data-go="monte">Monte seu PC</button>
       <button type="button" data-go="valores">Valores</button>
       <button type="button" data-go="aplicativo">Aplicativo</button>
+      <button type="button" data-go="cliente">Cliente</button>
       <button type="button" data-go="confianca">Confiança</button>
       <button type="button" data-go="orcamento">Contato</button>
     </nav>
@@ -672,6 +732,14 @@ main{position:relative;z-index:1;height:calc(100dvh - var(--top) - var(--bottom)
     </div>
   </div>
 </header>
+<div class="ticker" aria-label="Cliente cadastrado tem 10% de desconto em serviços e equipamentos">
+  <div class="ticker-track" aria-hidden="true">
+    <span>🎁 Cliente cadastrado tem <b>10% de desconto</b> em serviços e equipamentos · cupom não cumulativo, confirmado no orçamento</span>
+    <span>🎁 Cliente cadastrado tem <b>10% de desconto</b> em serviços e equipamentos · cupom não cumulativo, confirmado no orçamento</span>
+    <span>🎁 Cliente cadastrado tem <b>10% de desconto</b> em serviços e equipamentos · cupom não cumulativo, confirmado no orçamento</span>
+    <span>🎁 Cliente cadastrado tem <b>10% de desconto</b> em serviços e equipamentos · cupom não cumulativo, confirmado no orçamento</span>
+  </div>
+</div>
 
 <main id="screens">
 
@@ -787,6 +855,18 @@ main{position:relative;z-index:1;height:calc(100dvh - var(--top) - var(--bottom)
         <p>Veja a demonstração offline e solicite o seu aplicativo para cliente e equipe. O download ainda não está liberado.</p>
         <span class="go">Ver a demonstração e solicitar →</span>
       </button>
+      <button class="svc" type="button" data-go="ordem">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Segurança e estrutura da empresa</h3>
+        <p>Inventário de TI, levantamento da estrutura, hardening básico e backup corporativo — sua empresa organizada e protegida.</p>
+        <span class="go">Selecionar na ordem de serviço →</span>
+      </button>
+      <button class="svc" type="button" data-go="ordem">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></div>
+        <h3>CFTV e locação de equipamentos</h3>
+        <p>Instalação e configuração de câmeras e locação de equipamentos sob consulta, com preço fechado antes.</p>
+        <span class="go">Selecionar na ordem de serviço →</span>
+      </button>
     </div>
     <div class="steps" aria-label="Como funciona">
       <div class="step"><b class="num">1</b><div><b>Você chama</b><p>No WhatsApp, das 8h às 18h</p></div></div>
@@ -816,7 +896,7 @@ main{position:relative;z-index:1;height:calc(100dvh - var(--top) - var(--bottom)
     <div class="cat-scroll" tabindex="0" role="region" aria-label="Produtos do catálogo — deslize para ver todos">
     <div class="cat-grid" id="catGrid"></div>
     </div>
-    <p class="cat-note"><b>Preço de referência:</b> confirme modelo, disponibilidade, prazo, frete e valor final no orçamento pelo WhatsApp ou e-mail. <b>Só encomendamos após o pagamento antecipado confirmado</b> via Pix pela chave celular (71) 99600-2420 — confira o nome do beneficiário e envie o comprovante. Imagens genéricas, sem marca definida.</p>
+    <p class="cat-note"><b>Preço de referência:</b> confirme modelo, disponibilidade, prazo, frete e valor final no orçamento pelo WhatsApp ou e-mail. <b>Só encomendamos após o pagamento antecipado confirmado</b> via Pix pela chave celular (71) 99600-2420 — confira o nome do beneficiário e envie o comprovante. Imagens genéricas, sem marca definida. <b>Cliente cadastrado tem 10% de desconto</b> em equipamentos e serviços — cupom não cumulativo, aplicado e confirmado no orçamento.</p>
     <div class="next-row">
       <a class="btn btn-wa wa" target="_blank" rel="noopener" data-msg="Olá, Arcantec! Não achei o que procuro no catálogo. Pode me ajudar a encontrar?">Não achou? Pergunte aqui</a>
       <span class="sp"></span>
@@ -872,6 +952,7 @@ main{position:relative;z-index:1;height:calc(100dvh - var(--top) - var(--bottom)
             <p>✓ <b>Só serão executados os serviços selecionados acima.</b> Serviço extra pedido na hora exige nova seleção, novo aceite e novo valor antes da execução — sem surpresa para você nem para a gente.</p>
             <p>✓ Valores de <b>mão de obra</b>. Peças, materiais, licenças e deslocamento especial são à parte e informados antes do aceite final.</p>
             <p>✓ <b>Pagamento antecipado via Pix</b> pela chave celular <b>(71) 99600-2420</b>, antes de qualquer operação: confira o nome do beneficiário e envie o comprovante.</p>
+            <p>✓ <b>Cliente cadastrado tem 10% de desconto</b> em serviços e equipamentos: cupom não cumulativo, confirmado no orçamento antes do pagamento.</p>
             <p>✓ Backup é cobrado por fora, conforme o tamanho do HD selecionado. Recuperação de dados é <b>tentativa por software, sem garantia total</b>; laboratório/recuperação física é à parte.</p>
             <p>✓ Ao enviar, a ordem vai para <b>arcantec.tecnologia@gmail.com</b>, é encaminhada ao setor responsável e respondemos em <b>até 24 horas</b>. Precisa agora? Atendimento imediato no WhatsApp (71) 99600-2420, das 8h às 18h.</p>
           </div>
@@ -1118,6 +1199,86 @@ main{position:relative;z-index:1;height:calc(100dvh - var(--top) - var(--bottom)
           <button class="btn-line" id="copyBtn" type="button">Copiar resumo para WhatsApp</button>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== TELA · ÁREA DO CLIENTE ===== -->
+<section class="screen" id="cliente" data-name="Área do Cliente" aria-label="Área do cliente, cadastro e benefícios">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Área do Cliente Arcantec</p>
+      <h2>Cliente cadastrado tem <span class="grad-text">10% de desconto</span></h2>
+      <p>Cadastro é benefício, nunca obrigação: quem é cadastrado ganha desconto e cupons em serviços e equipamentos. Quem não quer cadastrar continua pedindo orçamento, serviço e proposta normalmente, sem limitação nenhuma.</p>
+    </div>
+    <div class="client-grid">
+      <div class="client-panel">
+        <div class="coupon">
+          <div class="pct">10% OFF</div>
+          <p><b style="color:#fff">Para cliente cadastrado</b>, em serviços e equipamentos.<br>Cupom não cumulativo com outras promoções, aplicado e confirmado no orçamento. Pagamento antes da operação via Pix celular <b style="color:#99f6e4">(71) 99600-2420</b>.</p>
+        </div>
+        <div class="benefit-list">
+          <div><b>✓</b><p><strong style="color:#fff">Desconto e cupons</strong> — 10% para cliente cadastrado e cupons de campanhas, sempre confirmados no orçamento.</p></div>
+          <div><b>✓</b><p><strong style="color:#fff">Histórico organizado</strong> — suas ordens de serviço, equipamentos e atendimentos registrados para facilitar o próximo pedido.</p></div>
+          <div><b>✓</b><p><strong style="color:#fff">Promoções e datas comemorativas</strong> — só com o seu consentimento: Dia das Mães, Dia dos Pais, Páscoa, Natal, Ano Novo e ofertas. Sem consentimento, sem envio — e você pode descadastrar quando quiser.</p></div>
+          <div><b>✓</b><p><strong style="color:#fff">Mesmo login no aplicativo</strong> — quando o app for liberado, você entra com a mesma conta para falar com a gente e acompanhar seus pedidos.</p></div>
+        </div>
+        <button class="btn btn-ghost no-signup" type="button" data-go="servicos">Não quer cadastrar? Sem problema, confira serviços e preços sem logar →</button>
+      </div>
+
+      <div class="client-panel">
+        <div class="auth-tabs" role="tablist" aria-label="Entrar ou cadastrar">
+          <button type="button" id="authTabLogin" class="on" role="tab" aria-selected="true">Entrar</button>
+          <button type="button" id="authTabSignup" role="tab" aria-selected="false">Cadastrar</button>
+        </div>
+        <div class="auth-note"><b>Área demonstrativa — ativação em preparação.</b> Esta página é estática e <b>não guarda senha nem faz login de verdade</b>. O login real entra com backend seguro: senha protegida, confirmação de e-mail, recuperação de senha e autenticação de duas etapas. Até lá, solicite a ativação do seu cadastro pelo WhatsApp ou e-mail e já garanta o desconto de cliente cadastrado no orçamento.</div>
+
+        <form id="loginForm">
+          <div class="field"><label for="loginEmail">E-mail</label><input id="loginEmail" type="email" inputmode="email" placeholder="voce@exemplo.com" autocomplete="email"></div>
+          <div class="field"><label for="loginPass">Senha</label><input id="loginPass" type="password" placeholder="Sua senha (demonstração — não é guardada)" autocomplete="current-password"></div>
+          <button class="btn btn-grad" type="submit" style="width:100%">Entrar</button>
+          <div class="auth-links">
+            <button type="button" data-auth-info="recuperacao">Esqueci minha senha</button>
+            <button type="button" data-auth-info="confirmacao">Confirmar e-mail</button>
+            <button type="button" data-auth-info="doisetapas">Autenticação de duas etapas</button>
+          </div>
+          <p class="privacy-note">Nunca informe sua senha por WhatsApp, e-mail ou telefone. A Arcantec nunca pede senha fora da tela oficial de login.</p>
+        </form>
+
+        <form id="signupForm" hidden>
+          <div class="field"><label for="cadNome">Nome / empresa *</label><input id="cadNome" placeholder="Ex.: Maria — nome da sua empresa" autocomplete="name"></div>
+          <div class="field"><label for="cadEmail">E-mail *</label><input id="cadEmail" type="email" inputmode="email" placeholder="voce@exemplo.com" autocomplete="email"></div>
+          <div class="field"><label for="cadTel">Telefone / WhatsApp *</label><input id="cadTel" type="tel" inputmode="tel" placeholder="(71) 9 0000-0000" autocomplete="tel"></div>
+          <div class="field"><label for="cadTipo">Você é</label>
+            <select id="cadTipo"><option>Cliente pessoa física</option><option>Empresa / MEI / ME</option><option>Distribuidora / fornecedor parceiro</option></select></div>
+          <label class="consent" for="cadPromo">
+            <input type="checkbox" id="cadPromo" aria-label="Quero receber promoções, cupons e mensagens em datas comemorativas">
+            <span><b>Quero receber</b> promoções, cupons e mensagens em datas comemorativas (opcional). Posso descadastrar quando quiser.</span>
+          </label>
+          <label class="consent" for="cadConsent">
+            <input type="checkbox" id="cadConsent" aria-label="Autorizo o envio dos meus dados para ativação do cadastro de cliente">
+            <span><b>Autorizo o envio</b> destes dados para a Arcantec ativar meu cadastro e responder pelo WhatsApp ou e-mail. Entendi a <a href="#confianca" data-legal="privacidade">Política de Privacidade</a>.</span>
+          </label>
+          <div class="os-actions">
+            <a class="btn btn-wa is-disabled" id="cadSendWa" target="_blank" rel="noopener" href="#" aria-disabled="true">Solicitar ativação no WhatsApp →</a>
+            <a class="btn btn-mail btn-col is-disabled" id="cadSendEmail" href="#" aria-disabled="true"><span>✉ Solicitar ativação por e-mail →</span><span class="sub">arcantec.tecnologia@gmail.com · resposta em até 24h</span></a>
+          </div>
+          <p class="privacy-note"><b>Não crie senha aqui:</b> quando o login real for ativado, você recebe a confirmação de e-mail e define sua senha na tela segura, com opção de autenticação de duas etapas. Nunca envie CPF, RG, senha ou dados bancários.</p>
+        </form>
+      </div>
+    </div>
+
+    <div class="security-grid" aria-label="Segurança e privacidade da área do cliente">
+      <article class="security-card"><h3>🔐 Autenticação segura</h3><p>Login com senha protegida no servidor, confirmação de e-mail na criação da conta, recuperação de senha por link temporário e autenticação de duas etapas opcional. Nada disso fica guardado nesta página.</p></article>
+      <article class="security-card"><h3>🗄 Banco de dados interno</h3><p>Cadastro de clientes e de distribuidoras é registro interno e restrito da Arcantec — cartela de clientes para atendimento, garantia e prospecção. Nenhum dado de cliente ou distribuidora é exposto publicamente.</p></article>
+      <article class="security-card"><h3>✉ Consentimento e descadastro</h3><p>Promoção e mensagem de data comemorativa só para quem autorizou, conforme a LGPD. Descadastro a qualquer momento pelo WhatsApp ou e-mail, sem burocracia e sem perder o atendimento normal.</p></article>
+    </div>
+    <div class="next-row">
+      <button class="btn btn-ghost" type="button" data-go="catalogo">Ver equipamentos sem logar →</button>
+      <button class="btn btn-ghost" type="button" data-go="ordem">Ver serviços sem logar →</button>
+      <span class="sp"></span>
+      <button class="btn btn-grad" type="button" data-go="orcamento">Solicitar orçamento</button>
     </div>
   </div>
 </section>
@@ -1429,9 +1590,23 @@ main{position:relative;z-index:1;height:calc(100dvh - var(--top) - var(--bottom)
   <button type="button" data-go="servicos"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg>Serviços</button>
   <button type="button" data-go="catalogo"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Catálogo</button>
   <button type="button" data-go="ordem"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6Z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg>Ordem</button>
+  <button type="button" data-go="cliente"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Cliente</button>
   <button type="button" data-go="valores"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 7.5c0-1.4 2.2-2.5 5-2.5s5 1.1 5 2.5-2 2.2-5 2.7-5 1.3-5 2.8 2.2 2.5 5 2.5 5-1.1 5-2.5"/></svg>Valores</button>
   <button type="button" data-go="orcamento"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-4-7.5L21 4l-.8 3.6A8.96 8.96 0 0 1 21 12Z"/><path d="M8.5 10.5c.5 2.5 2.5 4.5 5 5l1.5-1.5 2.5 1c-.3 1.7-1.6 2.5-3.2 2.3C9.6 16.7 6.3 13.4 5.7 8.7 5.5 7.1 6.3 5.8 8 5.5l1 2.5-1.5 1.5Z" transform="scale(.92) translate(1 1)"/></svg>Orçamento</button>
 </nav>
+
+<div class="modal-back" id="signupModal" role="dialog" aria-modal="true" aria-labelledby="signupModalTitle" hidden>
+  <div class="modal">
+    <div class="pct">10% OFF</div>
+    <h2 id="signupModalTitle">Cadastre-se e tenha 10% de desconto</h2>
+    <p>Cliente cadastrado tem <strong>10% de desconto em serviços e equipamentos</strong>, além de cupons de campanhas. O cadastro é só benefício — sem ele, você continua pedindo orçamento e serviço normalmente.</p>
+    <div class="modal-actions">
+      <button class="btn btn-grad" id="modalSignup" type="button">Quero cadastrar</button>
+      <button class="btn btn-ghost" id="modalContinue" type="button">Continuar sem cadastrar</button>
+    </div>
+    <p class="fine">Cupom não cumulativo, aplicado e confirmado no orçamento. Pagamento antes da operação via Pix celular (71) 99600-2420.</p>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1675,6 +1850,14 @@ main{position:relative;z-index:1;height:calc(100dvh - var(--top) - var(--bottom)
       ["Ponto de rede até 30m (mão de obra)",350],["Ponto de rede até 60m (mão de obra)",450],
       ["Patch panel (instalação)",400],["Rack de parede pequeno",400],
       ["Organização cabos/rack pequeno",300]]],
+    ["Empresas, segurança e CFTV","Inventário, estrutura, proteção e câmeras para sua empresa funcionar organizada e segura.",[
+      ["Inventário de TI (levantamento de equipamentos)",450],
+      ["Levantamento de estrutura de TI/rede",600],
+      ["Hardening básico (segurança de PC/servidor)",600],
+      ["Backup corporativo (configuração)",700],
+      ["CFTV instalação/configuração (até 4 câmeras)",450],
+      ["CFTV configuração acesso pelo celular",250],
+      ["Locação de equipamentos (sob consulta)",null]]],
     ["E-mail, nuvem e treinamento","Contas, Office, backup online e orientação para usar sem travar.",[
       ["E-mail/Outlook (por conta)",120],["Microsoft 365/Google Workspace (por usuário)",180],
       ["Instalação Office",120],["Nuvem/backup online",180],
@@ -2095,6 +2278,114 @@ main{position:relative;z-index:1;height:calc(100dvh - var(--top) - var(--bottom)
   document.getElementById("downloadQuote").addEventListener("click",function(){ if(requireQuoteConsent()){ download("orcamento-arcantec.txt",quoteText(),"text/plain"); toast("Pedido de orçamento baixado"); } });
 
   render(); updateSync();
+
+  /* ===== área do cliente (demonstrativa) + pop-up de cadastro =====
+     Sem backend nesta página: nenhuma senha é guardada ou enviada,
+     nenhum dado pessoal fica salvo no navegador. Cadastro é solicitado
+     por WhatsApp/e-mail para ativação com backend seguro. */
+  var authTabLogin=document.getElementById("authTabLogin"), authTabSignup=document.getElementById("authTabSignup"),
+      loginForm=document.getElementById("loginForm"), signupForm=document.getElementById("signupForm");
+  function showAuth(signup){
+    authTabLogin.classList.toggle("on",!signup); authTabSignup.classList.toggle("on",signup);
+    authTabLogin.setAttribute("aria-selected",String(!signup));
+    authTabSignup.setAttribute("aria-selected",String(signup));
+    loginForm.hidden=signup; signupForm.hidden=!signup;
+  }
+  authTabLogin.addEventListener("click",function(){ showAuth(false); });
+  authTabSignup.addEventListener("click",function(){ showAuth(true); });
+  loginForm.addEventListener("submit",function(e){
+    e.preventDefault();
+    document.getElementById("loginPass").value="";
+    toast("Login real em ativação com backend seguro — sua senha não foi guardada nem enviada. Solicite a ativação do cadastro ou continue sem logar, sem limitação.");
+    showAuth(true);
+  });
+  var AUTH_INFO={
+    recuperacao:"Recuperação de senha: no login real, você recebe um link temporário no e-mail confirmado para criar uma nova senha. Nunca peça nem informe senha por WhatsApp.",
+    confirmacao:"Confirmação de e-mail: ao ativar o cadastro, você recebe um e-mail de confirmação para validar a conta antes do primeiro acesso.",
+    doisetapas:"Autenticação de duas etapas: além da senha, um código temporário no seu celular protege a conta, mesmo se a senha vazar."
+  };
+  document.querySelectorAll("[data-auth-info]").forEach(function(b){
+    b.addEventListener("click",function(){ toast(AUTH_INFO[b.getAttribute("data-auth-info")]); });
+  });
+  var cadNome=document.getElementById("cadNome"), cadEmail=document.getElementById("cadEmail"),
+      cadTel=document.getElementById("cadTel"), cadTipo=document.getElementById("cadTipo"),
+      cadPromo=document.getElementById("cadPromo"), cadConsent=document.getElementById("cadConsent"),
+      cadSendWa=document.getElementById("cadSendWa"), cadSendEmail=document.getElementById("cadSendEmail");
+  function cadText(){
+    var lines=["Olá, Arcantec! Quero ATIVAR meu cadastro de cliente e garantir 10% de desconto em serviços e equipamentos.","",
+      "Nome/empresa: "+cadNome.value.trim(),
+      "E-mail: "+cadEmail.value.trim(),
+      "Telefone/WhatsApp: "+cadTel.value.trim(),
+      "Tipo: "+cadTipo.value,
+      "Promoções e datas comemorativas: "+(cadPromo.checked?"autorizo receber (posso descadastrar quando quiser)":"não autorizo"),
+      "","Entendi que o login real será ativado com confirmação de e-mail e que não devo enviar senha por mensagem."];
+    return lines.join("\n");
+  }
+  function cadReady(){
+    return cadNome.value.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cadEmail.value.trim()) &&
+      cadTel.value.replace(/\D/g,"").length>=10 && cadConsent.checked;
+  }
+  function syncCad(){
+    var ok=cadReady();
+    [cadSendWa,cadSendEmail].forEach(function(a){
+      a.classList.toggle("is-disabled",!ok);
+      a.setAttribute("aria-disabled",String(!ok));
+    });
+    if(ok){
+      cadSendWa.href=waLink(cadText());
+      cadSendEmail.href="mailto:arcantec.tecnologia@gmail.com?subject="+
+        encodeURIComponent("Ativação de cadastro de cliente — "+cadNome.value.trim())+
+        "&body="+encodeURIComponent(cadText());
+    }
+  }
+  [cadNome,cadEmail,cadTel,cadTipo,cadPromo,cadConsent].forEach(function(el){
+    el.addEventListener("input",syncCad); el.addEventListener("change",syncCad);
+  });
+  function requireCad(){
+    if(cadReady()){ syncCad(); return true; }
+    if(!cadNome.value.trim()){ toast("Informe seu nome ou empresa para solicitar a ativação."); cadNome.focus(); }
+    else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cadEmail.value.trim())){ toast("Informe um e-mail válido — é nele que chega a confirmação da conta."); cadEmail.focus(); }
+    else if(cadTel.value.replace(/\D/g,"").length<10){ toast("Informe um telefone/WhatsApp válido com DDD."); cadTel.focus(); }
+    else { toast("Marque a autorização de envio para solicitar a ativação."); cadConsent.focus(); }
+    return false;
+  }
+  cadSendWa.addEventListener("click",function(e){ if(!requireCad()) e.preventDefault(); });
+  cadSendEmail.addEventListener("click",function(e){ if(!requireCad()) e.preventDefault(); });
+  syncCad();
+
+  /* pop-up uma única vez por visita (só na memória da página):
+     escolher produto/serviço ou solicitar orçamento mostra o aviso;
+     "Continuar sem cadastrar" executa a ação original, sem limitar nada. */
+  var signupModal=document.getElementById("signupModal"),
+      modalShown=false, modalBypass=false, modalPending=null;
+  function closeModal(){
+    signupModal.classList.remove("show"); signupModal.hidden=true; modalPending=null;
+  }
+  document.getElementById("modalSignup").addEventListener("click",function(){
+    closeModal(); goId("cliente"); showAuth(true);
+  });
+  document.getElementById("modalContinue").addEventListener("click",function(){
+    var pending=modalPending; closeModal();
+    if(pending){ modalBypass=true; pending.click(); modalBypass=false; }
+  });
+  signupModal.addEventListener("click",function(e){
+    if(e.target===signupModal) document.getElementById("modalContinue").click();
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&signupModal.classList.contains("show"))
+      document.getElementById("modalContinue").click();
+  });
+  document.addEventListener("click",function(e){
+    if(modalShown||modalBypass) return;
+    var t=e.target.closest(".cat,.os-item .pick,.svc,.plan a.wa,[data-go='orcamento']");
+    if(!t) return;
+    if(t.closest("#cliente")) return;
+    e.preventDefault(); e.stopPropagation();
+    modalShown=true; modalPending=t;
+    signupModal.hidden=false; signupModal.classList.add("show");
+    document.getElementById("modalSignup").focus();
+  },true);
+
 })();
 </script>
 </body>
