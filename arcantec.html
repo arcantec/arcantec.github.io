@@ -2360,26 +2360,10 @@ a.pix-copy{display:inline-flex;align-items:center;justify-content:center;
   .sol-tab:hover{transform:none}
 }
 
-/* ===== aplicativo de suporte para empresas + acesso Master ===== */
-.login-profile{display:flex;gap:4px;padding:4px;margin:0 auto 16px;max-width:460px;border-radius:999px;
-  background:#16263f;border:1px solid #2c4468}
-.login-profile button{flex:1;border:0;background:transparent;color:#c9d9ec;font-weight:800;
-  font-size:.88rem;padding:10px 12px;border-radius:999px;min-height:44px;transition:background .18s,color .18s}
-.login-profile button.on{background:linear-gradient(105deg,#e11d2e,#7b1fa2 58%,#2563eb);color:#fff;
-  box-shadow:0 8px 20px rgba(123,31,162,.35)}
-.login-profile button.master.on{background:linear-gradient(105deg,#b45309,#7b1fa2 60%,#2563eb)}
-.master-hint{text-align:left;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.55);
-  border-radius:15px;padding:15px 17px;margin:0 auto 16px;max-width:520px;color:#fef3c7;font-size:.92rem;line-height:1.6}
-.master-hint b{color:#fde68a}
-.master-hint ol{margin:8px 0 4px;padding-left:20px}
-.master-hint li{margin:4px 0}
-.master-hint .btn{width:100%;margin-top:11px}
+/* ===== aplicativo de suporte para empresas ===== */
 .app-nav button.master-nav{border-color:rgba(245,158,11,.75);color:#fde68a;font-weight:800}
 .app-nav button.master-nav.on{background:linear-gradient(105deg,#b45309,#7b1fa2 60%,#2563eb);
   border-color:transparent;color:#fff}
-.master-badge{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:800;
-  text-transform:uppercase;letter-spacing:.06em;color:#fde68a;background:rgba(245,158,11,.16);
-  border:1px solid rgba(245,158,11,.6);padding:5px 11px;border-radius:999px}
 .master-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:6px 0 16px}
 .master-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .master-tools .search{flex:1 1 220px;min-height:48px;border-radius:13px;border:1px solid #2c4468;
@@ -2394,7 +2378,6 @@ a.pix-copy{display:inline-flex;align-items:center;justify-content:center;
   color:#fef3c7;border-radius:14px;padding:13px 15px;font-size:.9rem;font-weight:700;margin-bottom:14px;line-height:1.55}
 .master-warn.show{display:block}
 @media(max-width:880px){.master-stats{grid-template-columns:1fr 1fr}}
-@media(prefers-reduced-motion:reduce){.login-profile button{transition:none}}
 
 /* ===== quadro de prova: 19 anos e CCNA como selos de credencial =====
    As duas credenciais ganham medalhão circular em degradê, selo de
@@ -2478,7 +2461,7 @@ a.pix-copy{display:inline-flex;align-items:center;justify-content:center;
 /* ===== aplicativo com a mesma cara do site: branco, clean e interativo =====
    Mesmas cores e layout das páginas: fundo claro, cartões brancos,
    texto azul-marinho e degradê vermelho-roxo-azul nos destaques.
-   Login, painel da empresa e painel Master seguem o mesmo padrão. */
+   Login, painel da empresa e gestão seguem o mesmo padrão. */
 #aplicativo{background:linear-gradient(180deg,#f7fafd 0%,#eef3f8 55%,#e8eff7 100%)}
 .app-watermark img{opacity:.07}
 .app-watermark::after{background:
@@ -2501,11 +2484,6 @@ a.pix-copy{display:inline-flex;align-items:center;justify-content:center;
 .app-login-screen h2{color:var(--navy)}
 .app-login-sub{color:var(--muted);line-height:1.6}
 .app-login-sub b{color:#7b1fa2}
-.login-profile{background:#eef3fa;border:1px solid var(--line)}
-.login-profile button{color:var(--muted)}
-.login-profile button.on{color:#fff}
-.master-hint{background:#fffbeb;border:1px solid #fcd34d;color:#7c5a03}
-.master-hint b{color:#92400e}
 .app-shell .field label{color:var(--navy)}
 .app-shell .field input,.app-shell .field select,.app-shell .field textarea{
   background:#fff;border:1px solid #cbd8e6;color:var(--ink)}
@@ -2574,7 +2552,6 @@ a.pix-copy{display:inline-flex;align-items:center;justify-content:center;
   border-color:transparent;color:#fff}
 .sync-box{background:#fff;border:1px solid var(--line)}
 .sync-box b{color:var(--navy)} .sync-box p{color:var(--muted)}
-.master-badge{color:#92400e;background:#fffbeb;border-color:#f59e0b}
 .master-tools .search{background:#fff;border:1px solid #cbd8e6;color:var(--ink)}
 .master-tools .search::placeholder{color:#8aa0b5}
 .master-status{border-top-color:var(--line)}
@@ -2597,8 +2574,7 @@ a.pix-copy{display:inline-flex;align-items:center;justify-content:center;
   .app-install{padding:20px 16px}
   .app-install-grid{grid-template-columns:1fr}
   .app-stat:hover,.app-shortcuts button:hover,.app-shortcuts a:hover{transform:none}
-  .login-profile button{font-size:.82rem;padding:10px 8px;line-height:1.3}
-  .mini-price .val{white-space:normal;max-width:96px;line-height:1.25}
+    .mini-price .val{white-space:normal;max-width:96px;line-height:1.25}
 }
 @media(prefers-reduced-motion:reduce){
   .app-stat,.app-nav button,.app-shortcuts button,.app-shortcuts a{transition:none}
@@ -2609,7 +2585,7 @@ a.pix-copy{display:inline-flex;align-items:center;justify-content:center;
    Títulos, botões, selos e rótulos quebram de forma equilibrada;
    parágrafos evitam a última palavra sozinha na linha. */
 h1,h2,h3,h4,summary,.btn,.chip,.sol-tab,.profile b,.coupon,
-.badge-text strong,.badge-place,.app-nav button,.login-profile button,
+.badge-text strong,.badge-place,.app-nav button,.entry-btn b,
 .filters button,.proof-item b,.proof-item p{text-wrap:balance}
 p,li,small,.foot-mini,td,th{text-wrap:pretty}
 .mini-price .tagp,.price{white-space:nowrap}
@@ -2626,6 +2602,48 @@ p,li,small,.foot-mini,td,th{text-wrap:pretty}
   .proof-chip span{min-height:46px;padding:7px 8px;font-size:.72rem}
 }
 
+
+/* ===== entrada do cliente: orçamento, cadastro da empresa e sincronizar ===== */
+.client-entry{background:#fff;border:1px solid var(--line);border-radius:22px;
+  box-shadow:0 20px 46px rgba(11,34,57,.14);padding:22px;margin:18px auto 4px;max-width:780px}
+.client-entry h2{color:var(--navy);font-size:clamp(1.25rem,3vw,1.6rem);text-align:center;margin-bottom:6px}
+.client-entry>p{color:var(--muted);text-align:center;line-height:1.55;max-width:58ch;margin:0 auto 16px}
+.entry-actions{display:grid;gap:11px}
+.entry-btn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;
+  border-radius:16px;padding:15px 17px;min-height:64px;font:inherit;
+  transition:transform .15s,border-color .15s,background .15s}
+.entry-btn:hover{transform:translateY(-1px)}
+.entry-btn .entry-ico{flex:0 0 auto;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;
+  color:#fff;background:linear-gradient(140deg,#e11d2e,#7b1fa2)}
+.entry-btn .entry-ico svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round}
+.entry-btn .entry-tx{flex:1;min-width:0}
+.entry-btn b{display:block;font-family:Sora,sans-serif;font-size:1.02rem;line-height:1.3;text-wrap:balance}
+.entry-btn small{display:block;font-size:.88rem;line-height:1.45;margin-top:2px}
+.entry-btn .entry-arrow{flex:0 0 auto;font-size:1.25rem;font-weight:800}
+.entry-btn--quote{border:0;color:#fff;background:linear-gradient(105deg,#e11d2e,#7b1fa2 58%,#2563eb);
+  box-shadow:0 12px 26px rgba(123,31,162,.30)}
+.entry-btn--quote .entry-ico{background:rgba(255,255,255,.18)}
+.entry-btn--quote small{color:#f3e8ff}
+.entry-btn--app{background:#f7fafc;border:1.5px solid #b9c9dc;color:var(--navy)}
+.entry-btn--app:hover{border-color:#7b1fa2;background:#faf5ff}
+.entry-btn--app .entry-ico{background:linear-gradient(140deg,#7b1fa2,#2563eb)}
+.entry-btn--app small{color:var(--muted)}
+.entry-btn--app .entry-arrow{color:#7b1fa2}
+.entry-btn--sync{background:#fff;border:1.5px solid var(--line);color:var(--navy)}
+.entry-btn--sync:hover{border-color:#128c4b;background:#f0fdf4}
+.entry-btn--sync .entry-ico{background:linear-gradient(140deg,#128c4b,#0284c7)}
+.entry-btn--sync small{color:var(--muted)}
+.entry-btn--sync .entry-arrow{color:#128c4b}
+.client-entry--gate{box-shadow:none;border:0;padding:0;margin:0 auto 18px;max-width:520px;background:transparent}
+@media(max-width:640px){
+  .client-entry{padding:18px 15px;border-radius:18px}
+  .client-entry--gate{padding:0}
+  .entry-btn{padding:13px 14px;gap:11px}
+  .entry-btn .entry-ico{width:40px;height:40px}
+  .entry-btn:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){.entry-btn{transition:none}.entry-btn:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -2752,6 +2770,29 @@ p,li,small,.foot-mini,td,th{text-wrap:pretty}
         Valores no WhatsApp
       </a>
     </div>
+  </div>
+  <div class="wrap">
+    <section class="client-entry reveal" aria-label="Para sua empresa: orçamento, cadastro no aplicativo e sincronização">
+      <h2>Para sua empresa <span class="grad-text">/ cliente</span></h2>
+      <p>Toque numa opção e preencha seus dados com calma, campo a campo&nbsp;— sem cadastro forçado para pedir orçamento.</p>
+      <div class="entry-actions">
+        <button class="entry-btn entry-btn--quote" type="button" data-go="orcamento">
+          <span class="entry-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7Z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span>
+          <span class="entry-tx"><b>Solicitar orçamento</b><small>Selecione o que você precisa e informe nome/empresa, telefone, e‑mail, cidade e a descrição do pedido.</small></span>
+          <span class="entry-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="entry-btn entry-btn--app" type="button" data-go="aplicativo" data-app-auth="signup">
+          <span class="entry-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11M2 21h20M8 7h3M8 11h3M8 15h3"/></svg></span>
+          <span class="entry-tx"><b>Cadastrar minha empresa no aplicativo</b><small>Dados da empresa e o que você quer solicitar, direto no aplicativo&nbsp;— com ID de acesso e 10% de desconto.</small></span>
+          <span class="entry-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="entry-btn entry-btn--sync" type="button" data-go="aplicativo" data-app-auth="login">
+          <span class="entry-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/></svg></span>
+          <span class="entry-tx"><b>Já sou cliente&nbsp;— entrar e sincronizar</b><small>Mesmo usuário e senha no site e no aplicativo: ordens, orçamentos e comunicação atualizados.</small></span>
+          <span class="entry-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
   </div>
   <div class="wrap">
     <nav class="quickbar" aria-label="Acesso rápido">
@@ -3298,19 +3339,19 @@ p,li,small,.foot-mini,td,th{text-wrap:pretty}
           </div>
           <h2 id="appLoginTitle">Entre com usuário e senha</h2>
           <p class="app-login-sub" id="appLoginSub">O suporte da sua empresa direto com a Arcantech: solicitações, comunicação, ordens, orçamentos, pedidos e recibos num lugar só. Empresa cadastrada tem <b>10% de desconto</b> (cupom CLIENTE10).</p>
-          <div class="login-profile" role="tablist" aria-label="Tipo de acesso ao aplicativo">
-            <button type="button" id="profileEmpresa" class="on" role="tab" aria-selected="true">Sou empresa / cliente</button>
-            <button type="button" id="profileMaster" class="master" role="tab" aria-selected="false">★ Acesso Master</button>
-          </div>
-          <div class="master-hint" id="masterHint" hidden>
-            <b>Usuário Master&nbsp;— um só, para Thiago e Vlad.</b>
-            <ol>
-              <li>O usuário já vem preenchido: <b>arcantec.tecnologia@gmail.com</b> (e‑mail oficial da Arcantech).</li>
-              <li><b>Primeira vez:</b> toque em <b>Cadastre-se</b> abaixo e criem a senha de vocês&nbsp;— ela fica só com vocês, nunca aparece no site.</li>
-              <li>Chega um <b>link de confirmação no e‑mail oficial</b>: abram o link e depois entrem aqui com usuário e senha.</li>
-              <li>Esqueceram a senha? O botão abaixo <b>envia o link de acesso para o e‑mail Master</b>.</li>
-            </ol>
-            <button class="btn btn-ghost" type="button" id="masterEmailLinkBtn">✉ Enviar link de acesso para o e‑mail Master</button>
+          <div class="client-entry client-entry--gate" id="appClientEntry" aria-label="Para sua empresa: orçamento ou cadastro no aplicativo">
+            <div class="entry-actions">
+              <button class="entry-btn entry-btn--quote" type="button" data-go="orcamento">
+                <span class="entry-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7Z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span>
+                <span class="entry-tx"><b>Solicitar orçamento</b><small>Preencha os dados da sua empresa e o que você precisa.</small></span>
+                <span class="entry-arrow" aria-hidden="true">→</span>
+              </button>
+              <button class="entry-btn entry-btn--app" type="button" data-app-auth="signup">
+                <span class="entry-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11M2 21h20M8 7h3M8 11h3M8 15h3"/></svg></span>
+                <span class="entry-tx"><b>Cadastrar minha empresa no aplicativo</b><small>Cadastro direto, com ID de acesso e 10% de desconto.</small></span>
+                <span class="entry-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
           </div>
           <p class="auth-msg" id="appAuthMsg" role="alert"></p>
 
@@ -3333,7 +3374,12 @@ p,li,small,.foot-mini,td,th{text-wrap:pretty}
             <div class="field"><label for="appCadEmail">E‑mail (será seu usuário) *</label><input id="appCadEmail" type="email" inputmode="email" placeholder="voce@exemplo.com" autocomplete="email"></div>
             <div class="field"><label for="appCadTel">Telefone / WhatsApp *</label><input id="appCadTel" type="tel" inputmode="tel" placeholder="(71) 9 0000-0000" autocomplete="tel"></div>
             <div class="field"><label for="appCadTipo">Você é</label>
-              <select id="appCadTipo"><option>Empresa / MEI / ME</option><option>Cliente pessoa física</option><option>Distribuidora / fornecedor parceiro</option><option>Master&nbsp;— equipe Arcantech</option></select></div>
+              <select id="appCadTipo"><option>Empresa / MEI / ME</option><option>Cliente pessoa física</option><option>Distribuidora / fornecedor parceiro</option></select></div>
+            <div class="row2">
+              <div class="field"><label for="appCadCidade">Cidade / bairro</label><input id="appCadCidade" placeholder="Ex.: Pituba, Salvador · remoto" autocomplete="address-level2"></div>
+              <div class="field"><label for="appCadPedido">O que você quer solicitar?</label>
+                <select id="appCadPedido"><option value="">Selecione (opcional)</option><option>Suporte técnico para empresa</option><option>Manutenção de computador</option><option>Rede / Wi‑Fi</option><option>Impressora</option><option>Equipamento (catálogo)</option><option>Site / aplicativo para minha empresa</option><option>Outro serviço</option></select></div>
+            </div>
             <div class="row2">
               <div class="field"><label for="appCadPass">Crie sua senha *</label><input id="appCadPass" type="password" placeholder="Mínimo 8 caracteres" autocomplete="new-password"></div>
               <div class="field"><label for="appCadPass2">Repita a senha *</label><input id="appCadPass2" type="password" placeholder="Repita a senha" autocomplete="new-password"></div>
@@ -3402,7 +3448,7 @@ p,li,small,.foot-mini,td,th{text-wrap:pretty}
           <button type="button" data-apptab="orcamentos">Orçamentos e pedidos</button>
           <button type="button" data-apptab="recibos">Recibos</button>
           <button type="button" data-apptab="conversas">Comunicação</button>
-          <button type="button" class="master-nav" data-apptab="master" id="masterNavBtn" hidden>★ Master</button>
+          <button type="button" class="master-nav" data-apptab="master" id="masterNavBtn" hidden>★ Gestão</button>
           <button type="button" data-apptab="dados">Meus dados</button>
           <button type="button" data-apptab="sync">Sincronizar</button>
         </nav>
@@ -3524,7 +3570,7 @@ p,li,small,.foot-mini,td,th{text-wrap:pretty}
         </div>
 
                 <div class="app-panel" id="apptab-master" hidden>
-          <h3>★ Painel Master&nbsp;— Thiago Laert / Vlad</h3>
+          <h3>★ Gestão Arcantech</h3>
           <p class="app-panel-sub">Visão de todas as empresas atendidas: solicitações, orçamentos, cadastros e comunicação direta. Toque num cartão para responder no WhatsApp/e‑mail ou mudar o status&nbsp;— a empresa vê a atualização no aplicativo dela.</p>
           <p class="master-warn" id="masterWarn"></p>
           <div class="master-stats" aria-label="Resumo geral da Arcantech">
@@ -3534,10 +3580,10 @@ p,li,small,.foot-mini,td,th{text-wrap:pretty}
             <button type="button" class="app-stat" data-master-filter="comunicacao"><b id="mStMessages">0</b><span>Comunicação</span></button>
           </div>
           <div class="master-tools">
-            <input class="search" id="masterSearch" type="search" placeholder="Buscar empresa, solicitação, e-mail, telefone…" aria-label="Buscar no painel Master">
+            <input class="search" id="masterSearch" type="search" placeholder="Buscar empresa, solicitação, e-mail, telefone…" aria-label="Buscar na gestão">
             <button class="btn btn-grad btn-sm" type="button" id="masterRefreshBtn">Atualizar</button>
           </div>
-          <div class="filters" id="masterFilters" role="group" aria-label="Filtrar painel Master">
+          <div class="filters" id="masterFilters" role="group" aria-label="Filtrar gestão">
             <button type="button" class="on" data-mf="tudo">Tudo</button>
             <button type="button" data-mf="solicitacoes">Solicitações</button>
             <button type="button" data-mf="orcamentos">Orçamentos</button>
@@ -3587,7 +3633,7 @@ p,li,small,.foot-mini,td,th{text-wrap:pretty}
           </ol>
         </div>
       </div>
-      <p class="fine">Depois de instalar, entre com usuário e senha&nbsp;— empresa/cliente ou ★ Acesso Master. Solicitações, ordens, orçamentos e comunicação ficam sincronizados com o site.</p>
+      <p class="fine">Depois de instalar, entre com o usuário e a senha da sua empresa. Solicitações, ordens, orçamentos e comunicação ficam sincronizados com o site.</p>
     </div>
   </div>
   <div class="wrap"><div class="page-footer">
@@ -4217,19 +4263,17 @@ p,li,small,.foot-mini,td,th{text-wrap:pretty}
       sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   }catch(e){ sb=null; }
   var currentUser=null, currentProfile=null, currentCustomerId=null;
-  /* Acesso Master: UM usuário para Thiago e Vlad, no e-mail oficial da
-     empresa. A senha é criada por eles no primeiro cadastro e confirmada
-     pelo link enviado a esse e-mail — nenhuma senha fica no código.
-     Master de verdade é o perfil "admin"/"tecnico" no banco (RLS libera
-     a visão de todas as empresas); o e-mail oficial confirmado ativa
-     esse perfil no primeiro login. */
+  /* Gestão interna: nenhum acesso especial aparece para o cliente.
+     Quem gerencia entra pelo mesmo formulário de usuário e senha; a
+     visão de todas as empresas só abre logado, para o perfil
+     "admin"/"tecnico" no banco (RLS) — o e-mail oficial confirmado
+     ativa esse perfil no primeiro login. Nenhuma senha fica no código. */
   var MASTER_EMAIL="arcantec.tecnologia@gmail.com";
-  var MASTER_NAME="Thiago Laert / Vlad";
+  var MASTER_NAME="Arcantech";
   function isMasterEmail(){ return !!(currentUser&&currentUser.email&&
     currentUser.email.toLowerCase()===MASTER_EMAIL&&currentUser.email_confirmed_at); }
   function isMaster(){ return !!(currentProfile&&
     (currentProfile.role==="admin"||currentProfile.role==="tecnico"))||isMasterEmail(); }
-  var loginProfile="empresa";
   var masterOrders=[], masterQuotes=[], masterCustomers=[], masterMessages=[],
       masterLoaded=false, masterFilter="tudo";
   var myOrders=[], myQuotes=[], dbServices=[], couponPercent=10, lastSyncAt=null, dbOnline=null;
@@ -5254,7 +5298,7 @@ p,li,small,.foot-mini,td,th{text-wrap:pretty}
       var phone=(currentProfile&&currentProfile.phone)||
         (currentUser.user_metadata&&currentUser.user_metadata.phone)||"";
       document.getElementById("appClientMeta").textContent=isMaster()
-        ? currentUser.email+" · ★ Acesso Master (Thiago / Vlad)"
+        ? currentUser.email+" · ★ Gestão Arcantech"
         : currentUser.email+(phone?" · "+phone:"")+" · cupom CLIENTE10 ativo";
       document.getElementById("appClientId").textContent=clientId();
       document.getElementById("appDataNome").value=name==="Cliente Arcantech"?"":name;
@@ -5330,55 +5374,37 @@ p,li,small,.foot-mini,td,th{text-wrap:pretty}
   }
   /* tela principal do módulo: usuário e senha, com Cadastre-se embaixo
      e Recuperar senha ao lado — sem abas, como tela de login de app */
-  function setLoginProfile(which){
-    loginProfile=which;
-    var master=which==="master";
-    document.getElementById("profileEmpresa").classList.toggle("on",!master);
-    document.getElementById("profileEmpresa").setAttribute("aria-selected",String(!master));
-    document.getElementById("profileMaster").classList.toggle("on",master);
-    document.getElementById("profileMaster").setAttribute("aria-selected",String(master));
-    document.getElementById("masterHint").hidden=!master;
-    if(master){
-      document.getElementById("appLoginEmail").value=MASTER_EMAIL;
-      document.getElementById("appCadNome").value=MASTER_NAME;
-      document.getElementById("appCadEmail").value=MASTER_EMAIL;
-      document.getElementById("appCadTipo").value="Master — equipe Arcantech";
-      document.getElementById("appRecoverEmail").value=MASTER_EMAIL;
-    }
-    showAppAuth(document.getElementById("appSignupForm").hidden?
-      (document.getElementById("appRecoverForm").hidden?"login":"recover"):"signup");
-  }
-  document.getElementById("profileEmpresa").addEventListener("click",function(){ setLoginProfile("empresa"); });
-  document.getElementById("profileMaster").addEventListener("click",function(){ setLoginProfile("master"); });
-  document.getElementById("masterEmailLinkBtn").addEventListener("click",function(){
-    if(!sb){ setAppAuthMsg(dbErrorMsg(null)); return; }
-    var btn=this; btn.disabled=true; btn.textContent="Enviando link…";
-    sb.auth.resetPasswordForEmail(MASTER_EMAIL,{redirectTo:AUTH_REDIRECT}).then(function(res){
-      btn.disabled=false; btn.textContent="✉ Enviar link de acesso para o e-mail Master";
-      if(res.error){ setAppAuthMsg(authErrorText(res.error)); return; }
-      setAppAuthMsg("Link de acesso enviado para "+MASTER_EMAIL+" — abram o e-mail oficial (vejam o spam), toquem no link e definam a senha de vocês. Se ainda não houver conta Master, toquem em Cadastre-se primeiro: a confirmação também chega nesse e-mail.",true);
-    });
-  });
   function showAppAuth(which){
     [["appLoginForm","login"],["appSignupForm","signup"],
      ["appRecoverForm","recover"]].forEach(function(t){
       document.getElementById(t[0]).hidden=(t[1]!==which);
     });
-    var master=loginProfile==="master";
+    var entry=document.getElementById("appClientEntry");
+    if(entry) entry.hidden=(which!=="login");
     document.getElementById("appLoginTitle").textContent=
-      which==="signup"?(master?"Criar o usuário Master":"Cadastre-se"):
-      which==="recover"?(master?"Link de acesso Master":"Recuperar senha"):
-      master?"★ Acesso Master":"Entre com usuário e senha";
+      which==="signup"?"Cadastre sua empresa":
+      which==="recover"?"Recuperar senha":
+      "Entre com usuário e senha";
     document.getElementById("appLoginSub").innerHTML=
-      which==="signup"?(master
-        ?"Primeiro acesso de vocês dois: confirmem nome e e-mail oficial, criem a <b>senha Master</b> (só vocês sabem) e confirmem pelo <b>link que chega no e-mail oficial</b>."
-        :"Crie a conta da sua empresa: geramos seu <b>ID de identificação de acesso</b> e liberamos <b>10% de desconto</b> (cupom CLIENTE10)."):
-      which==="recover"?(master
-        ?"Enviamos o <b>link de acesso</b> para o e-mail oficial <b>"+MASTER_EMAIL+"</b> — por ele vocês definem uma nova senha Master."
-        :"Informe o e-mail da sua conta e enviamos um <b>link temporário</b> para criar uma nova senha."):
-      master?"Um usuário só para <b>Thiago e Vlad</b> navegarem no aplicativo e acompanharem o suporte de todas as empresas: solicitações, orçamentos e comunicação direta."
-      :"O suporte da sua empresa direto com a Arcantech: solicitações, comunicação, ordens, orçamentos, pedidos e recibos num lugar só. Empresa cadastrada tem <b>10% de desconto</b> (cupom CLIENTE10).";
+      which==="signup"
+        ?"Informe os dados da sua empresa e o que você quer solicitar: geramos seu <b>ID de identificação de acesso</b> e liberamos <b>10% de desconto</b> (cupom CLIENTE10)."
+        :which==="recover"
+        ?"Informe o e-mail da sua conta e enviamos um <b>link temporário</b> para criar uma nova senha."
+        :"O suporte da sua empresa direto com a Arcantech: solicitações, comunicação, ordens, orçamentos, pedidos e recibos num lugar só. Empresa cadastrada tem <b>10% de desconto</b> (cupom CLIENTE10).";
   }
+  /* botões "para sua empresa / cliente" (inicial e aplicativo):
+     cadastro abre direto o formulário da empresa; entrar abre o login
+     para sincronizar. Já logado, leva aos dados / à sincronização. */
+  document.querySelectorAll("[data-app-auth]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var which=b.getAttribute("data-app-auth");
+      if(isLogged()){ showAppTab(which==="signup"?"dados":"sync"); return; }
+      setAppAuthMsg("");
+      showAppAuth(which==="signup"?"signup":"login");
+      var first=document.getElementById(which==="signup"?"appCadNome":"appLoginEmail");
+      if(first) setTimeout(function(){ first.focus({preventScroll:true}); },80);
+    });
+  });
   function goAppSignup(){
     showAppAuth("signup");
     document.getElementById("appCadNome").focus();
@@ -5432,6 +5458,8 @@ p,li,small,.foot-mini,td,th{text-wrap:pretty}
       options:{ emailRedirectTo:AUTH_REDIRECT, data:{
         full_name:nome.value.trim(), phone:tel.value.trim(),
         company_name:nome.value.trim(), segment:tipo.value,
+        city:document.getElementById("appCadCidade").value.trim(),
+        request_note:document.getElementById("appCadPedido").value,
         consent_promotions:document.getElementById("appCadPromo").checked,
         consent_commemorative:document.getElementById("appCadPromo").checked } }
     }).then(function(res){
@@ -5480,7 +5508,7 @@ p,li,small,.foot-mini,td,th{text-wrap:pretty}
   });
 
 
-  /* ===== painel Master: todas as empresas, solicitações e comunicação =====
+  /* ===== gestão (só logado): todas as empresas, solicitações e comunicação =====
      Só carrega para perfil admin/tecnico (ou e-mail oficial confirmado,
      que ativa o admin no login). Quem libera os dados é o RLS do banco:
      empresa comum nunca recebe registros de outra empresa. */
@@ -5489,7 +5517,7 @@ p,li,small,.foot-mini,td,th{text-wrap:pretty}
     if(d.length<10) return "";
     if(d.indexOf("55")!==0) d="55"+d;
     return "https://wa.me/"+d+"?text="+encodeURIComponent(
-      "Olá, "+(name||"")+"! Aqui é a Arcantech (Thiago Laert / Vlad), sobre "+ref+". Pode falar agora?");
+      "Olá, "+(name||"")+"! Aqui é a Arcantech, sobre "+ref+". Pode falar agora?");
   }
   function masterCard(kind,title,sub,detail,tagText,tagClass,phone,email,ref){
     var div=document.createElement("article"); div.className="app-card";
@@ -5546,7 +5574,7 @@ p,li,small,.foot-mini,td,th{text-wrap:pretty}
     var roleOk=currentProfile&&(currentProfile.role==="admin"||currentProfile.role==="tecnico");
     warn.classList.toggle("show",isMaster()&&!roleOk);
     if(isMaster()&&!roleOk) warn.textContent=
-      "Conta Master reconhecida pelo e-mail oficial, mas o perfil ainda não está como admin no banco — por segurança, aqui aparecem só os registros desta conta. Saia e entre de novo; se continuar, a ativação é feita no painel do banco de dados.";
+      "Conta de gestão reconhecida, mas o perfil ainda não está como admin no banco — por segurança, aqui aparecem só os registros desta conta. Saia e entre de novo; se continuar, a ativação é feita no painel do banco de dados.";
     var q=normTx(document.getElementById("masterSearch").value||"");
     function hit(){ return !q||normTx(Array.prototype.join.call(arguments," ")).indexOf(q)>-1; }
     var box=document.getElementById("masterList"); box.innerHTML="";
@@ -5610,7 +5638,7 @@ p,li,small,.foot-mini,td,th{text-wrap:pretty}
       masterOrders=r[0].data||[]; masterQuotes=r[1].data||[];
       masterCustomers=r[2].data||[]; masterMessages=r[3].data||[];
       masterLoaded=true; renderMaster();
-      if(announce) toast("Painel Master atualizado");
+      if(announce) toast("Gestão atualizada");
     }).catch(function(){ renderMaster(); });
   }
   function setMasterFilter(f){
