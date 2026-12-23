@@ -111,7 +111,7 @@ main{position:relative;z-index:1;height:calc(100dvh - var(--top) - var(--bottom)
 .screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;
   display:none;align-items:center;padding:26px 0 34px}
 .screen::-webkit-scrollbar{display:none}
-.screen.on{display:flex;animation:screenIn .45s ease}
+.screen.on{display:block;animation:screenIn .45s ease}
 .screen.on.back{animation:screenInBack .45s ease}
 @keyframes screenIn{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:none}}
 @keyframes screenInBack{from{opacity:0;transform:translateX(-46px)}to{opacity:1;transform:none}}
@@ -2386,7 +2386,7 @@ a.pix-copy{display:inline-flex;align-items:center;justify-content:center;
 .master-warn.show{display:block}
 @media(max-width:880px){.master-stats{grid-template-columns:1fr 1fr}}
 
-/* ===== quadro de prova: 19 anos e CCNA como selos de credencial =====
+/* ===== quadro de prova: experiência e CCNA como selos de credencial =====
    As duas credenciais ganham medalhão circular em degradê, selo de
    conferido e fundo tingido; Indique e Ganhe e o horário seguem o
    mesmo desenho, em tom mais suave, para o quadro ficar harmônico. */
@@ -2601,7 +2601,7 @@ h1,h2,h3,h4,summary,.btn,.chip,.sol-tab,.profile b,.coupon,
 .filters button,.proof-item b,.proof-item p{text-wrap:balance}
 p,li,small,.foot-mini,td,th{text-wrap:pretty}
 .mini-price .tagp,.price{white-space:nowrap}
-/* selos do quadro (19 anos, CCNA, Indique e Ganhe, horário):
+/* selos do quadro (experiência, CCNA, Indique e Ganhe, horário):
    largura total do cartão, texto centrado e altura uniforme —
    quando precisa de duas linhas, quebra no meio, nunca sobra
    uma palavra sozinha embaixo. */
@@ -3318,6 +3318,130 @@ body.is-scrolled .topbar{box-shadow:0 10px 30px rgba(11,34,57,.14)}
   .contract-strip{padding:15px 16px}
   .contract-strip .btn{flex:1 1 150px}
 }
+
+/* ================================================================
+   Vistoria completa 23/12/2026 — organização impecável, um eixo só
+   Correções encontradas na vistoria tela a tela (desktop e celular):
+   1) no desktop as telas empilhavam as seções LADO A LADO (flex em
+      linha), deslocando hero e cartões para a direita e escondendo
+      o restante fora da margem — agora cada tela é um bloco único,
+      seções empilhadas e centradas no mesmo eixo de 1180px;
+   2) a barra flutuante cobria preço e botões logo na abertura —
+      agora ela só entra depois de rolar, pequena e arredondada, e
+      o fim de cada tela mantém respiro para nunca ficar atrás dela;
+   3) menu dinâmico: tocar no nome (Serviços, Catálogo, Cliente)
+      leva à página; no desktop o submenu abre ao passar o mouse,
+      no celular o Menu abre agrupado e limpo; página ativa marcada;
+   4) olhinho mostrar/ocultar senha no login e no cadastro do app;
+   5) animações leves de entrada nas seções, respeitando
+      prefers-reduced-motion; cores da águia e azul-marinho #12234A.
+   ================================================================ */
+:root{--navy:#12234A}
+.screen{display:none}
+.screen.on{display:block!important;flex-direction:column;animation:screenIn .4s ease}
+#inicio.on{display:block!important}
+.screen>.wrap{float:none;clear:both}
+.screen.on.back{animation:screenInBack .4s ease}
+.screen>.wrap{margin-inline:auto}
+.wrap{width:min(1180px,calc(100% - 40px));margin-inline:auto}
+#inicio .hero-grid{width:min(920px,calc(100% - 40px));margin-inline:auto}
+main{overflow:hidden}
+.screen{overflow-y:auto;overflow-x:hidden;scroll-padding-bottom:118px}
+h1,h2,h3,.sec-head h2,.how-head h2,.sol-tabs h2,.compare h2,.formacoes h2{text-wrap:balance}
+p,li,small{text-wrap:pretty}
+img{max-width:100%}
+.btn,.pc-btn,.mf-pill,.menu>.menu-main,.menu .menu-parent{border-radius:999px}
+/* página ativa no menu: pílula em degradê da marca */
+.menu>.menu-main.on,.menu .menu-parent.on{background:linear-gradient(105deg,#e11d2e,#7b1fa2 58%,#2563eb);
+  color:#fff;box-shadow:0 8px 20px rgba(123,31,162,.35)}
+.submenu button.on{background:#faf5ff}
+.submenu button.on b{color:#7b1fa2}
+/* barra flutuante contida: entra só depois de rolar (ver JS) */
+.spec-bar{width:min(720px,calc(100vw - 24px));padding:7px 9px;border-radius:999px;
+  bottom:10px;
+  padding-bottom:calc(7px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  box-shadow:0 18px 42px rgba(6,24,48,.38)}
+
+.spec-bar .btn{min-height:40px;padding:8px 16px;font-size:.87rem}
+.spec-bar .spec-tx b{font-size:.9rem}
+.spec-bar .spec-tx small{font-size:.74rem}
+.screen,#inicio,#servicos,#catalogo,#ordem,#monte,#valores,#contratos,#aplicativo,#cliente,#confianca,#orcamento{
+  padding-bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+/* olhinho mostrar/ocultar senha */
+.pw-wrap{position:relative;display:block}
+.pw-wrap input{width:100%;padding-right:48px!important}
+.pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  width:38px;height:38px;border-radius:50%;border:1px solid #cbd8e6;background:#fff;
+  color:#12234A;display:grid;place-items:center;cursor:pointer;padding:0}
+.pw-eye:hover{background:#faf5ff;border-color:#7b1fa2;color:#7b1fa2}
+.pw-eye svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.pw-eye .eye-off{display:none}
+.pw-eye[aria-pressed="true"] .eye-on{display:none}
+.pw-eye[aria-pressed="true"] .eye-off{display:block}
+/* entrada suave das seções da tela ativa */
+@keyframes vistoriaRise{from{opacity:.65;transform:translateY(8px)}to{opacity:1;transform:none}}
+.screen.on .wrap>*{animation:vistoriaRise .5s ease both}
+.screen.on .wrap>*:nth-child(2){animation-delay:.05s}
+.screen.on .wrap>*:nth-child(3){animation-delay:.1s}
+.screen.on .wrap>*:nth-child(n+4){animation-delay:.14s}
+.eagle-btn img{animation:floaty 4.5s ease-in-out infinite}
+@media(max-width:880px){
+  .wrap{width:calc(100% - 28px)}
+  #inicio .hero-grid{width:calc(100% - 28px)}
+  .spec-bar{width:calc(100vw - 20px);padding:7px}
+  .spec-bar .btn{min-height:42px;padding:8px 8px;font-size:.86rem}
+  .screen,#inicio,#servicos,#catalogo,#ordem,#monte,#valores,#contratos,#aplicativo,#cliente,#confianca,#orcamento{
+    padding-bottom:calc(110px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .menu>.menu-main,.menu .menu-parent{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+  .screen.on,.screen.on.back,.screen.on .wrap>*,.eagle-btn img{animation:none}
+}
+
+/* eixo central forçado no Início + barra só existe depois de rolar */
+main{width:100%}
+.screen{left:0;right:0;width:100%}
+#inicio>.wrap{margin-left:auto!important;margin-right:auto!important;float:none!important}
+#inicio .hero-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  justify-items:center!important;justify-content:center!important;text-align:center;
+  width:min(920px,calc(100% - 40px))!important;margin-left:auto!important;margin-right:auto!important}
+#inicio .hero-grid>div:first-child{width:100%;display:flex;flex-direction:column;align-items:center}
+#inicio .price-panel.plan-carousel{margin-left:auto!important;margin-right:auto!important}
+.spec-bar{display:none}
+.spec-bar.show{display:flex}
+@media(max-width:880px){
+  #inicio .hero-grid{width:calc(100% - 28px)!important}
+}
+
+/* ================================================================
+   Tela principal alinhada com o restante do site (23/12/2026)
+   A home usava larguras próprias (hero em 920px, painel de planos
+   em 760px) enquanto todas as outras seções vivem na largura útil
+   de 1180px — daí a sensação de desalinhamento. Agora hero, águia,
+   título, subtítulo, selo, seletor, painel/slides de planos e
+   botões ocupam a MESMA largura útil e o mesmo eixo central das
+   demais informações, no desktop e no celular.
+   ================================================================ */
+#inicio .hero-grid{width:min(1180px,calc(100% - 40px))!important;max-width:1180px}
+#inicio .hero-grid>div:first-child{width:100%;min-width:0}
+#inicio .eagle-btn{margin-inline:auto;justify-content:center}
+/* compensa o espaçamento da última letra para o nome ficar no eixo */
+#inicio .eagle-btn .name{margin-right:-.22em}
+#inicio .audience-wrap{width:100%;display:flex;justify-content:center}
+#inicio .badge{margin-inline:auto}
+#inicio .hero-grid h1{max-width:100%;text-align:center;text-wrap:balance}
+#inicio .hero-grid .lead{max-width:68ch;margin-inline:auto;text-align:center;text-wrap:balance}
+#inicio .price-panel.plan-carousel{width:100%!important;max-width:100%}
+.plan-carousel .pc-head p{max-width:68ch}
+.pc-slide .pc-desc{max-width:62ch}
+@media(min-width:881px){
+  .pc-in{padding:22px 26px 20px}
+}
+@media(max-width:880px){
+  #inicio .hero-grid{width:calc(100% - 28px)!important}
+  #inicio .hero-grid .lead{max-width:100%}
+}
 </style>
 </head>
 <body>
@@ -3330,7 +3454,7 @@ body.is-scrolled .topbar{box-shadow:0 10px 30px rgba(11,34,57,.14)}
     <nav class="menu" id="mainMenu" aria-label="Menu principal">
       <button class="menu-main" type="button" data-go="inicio">Início</button>
       <div class="menu-group">
-        <button class="menu-parent" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="sub-servicos">Serviços <span class="menu-chev" aria-hidden="true">▾</span></button>
+        <button class="menu-parent" type="button" data-go-main="servicos" aria-haspopup="true" aria-expanded="false" aria-controls="sub-servicos">Serviços <span class="menu-chev" aria-hidden="true">▾</span></button>
         <div class="submenu" id="sub-servicos" role="menu" aria-label="Serviços" hidden>
           <button type="button" role="menuitem" data-go="servicos"><b>Ver serviços</b><small>Manutenção, redes e suporte</small></button>
           <button type="button" role="menuitem" data-go="contratos"><b>Contratos para empresas</b><small>Básico, Intermediário e Avançado</small></button>
@@ -3340,14 +3464,14 @@ body.is-scrolled .topbar{box-shadow:0 10px 30px rgba(11,34,57,.14)}
         </div>
       </div>
       <div class="menu-group">
-        <button class="menu-parent" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="sub-catalogo">Catálogo <span class="menu-chev" aria-hidden="true">▾</span></button>
+        <button class="menu-parent" type="button" data-go-main="catalogo" aria-haspopup="true" aria-expanded="false" aria-controls="sub-catalogo">Catálogo <span class="menu-chev" aria-hidden="true">▾</span></button>
         <div class="submenu" id="sub-catalogo" role="menu" aria-label="Catálogo" hidden>
           <button type="button" role="menuitem" data-go="catalogo"><b>Ver catálogo</b><small>Equipamentos e peças</small></button>
           <button type="button" role="menuitem" data-go="monte"><b>Monte seu PC</b><small>Computador sob medida</small></button>
         </div>
       </div>
       <div class="menu-group">
-        <button class="menu-parent" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="sub-cliente">Cliente <span class="menu-chev" aria-hidden="true">▾</span></button>
+        <button class="menu-parent" type="button" data-go-main="cliente" aria-haspopup="true" aria-expanded="false" aria-controls="sub-cliente">Cliente <span class="menu-chev" aria-hidden="true">▾</span></button>
         <div class="submenu" id="sub-cliente" role="menu" aria-label="Cliente" hidden>
           <button type="button" role="menuitem" data-go="cliente"><b>Área do cliente</b><small>Cadastro e 10% de desconto</small></button>
           <button type="button" role="menuitem" data-go="confianca"><b>Confiança</b><small>Garantia, pagamento e privacidade</small></button>
@@ -3408,7 +3532,7 @@ body.is-scrolled .topbar{box-shadow:0 10px 30px rgba(11,34,57,.14)}
       <h1>Tá com problema? <span class="grad-text">A gente resolve!</span></h1>
       <p class="lead" id="heroLead">Suporte técnico, manutenção, redes, equipamentos, site e aplicativo para a sua empresa&nbsp;— <strong style="color:#fff">diagnóstico claro e preço fechado antes&nbsp;de&nbsp;começar.</strong></p>
       <div class="hero-meta">
-        <span>✓ 19 anos de experiência</span>
+        <span>✓ Ampla experiência em serviços</span>
         <span>✓ Certificação Cisco CCNA</span>
         <span>✓ MEI, ME&nbsp;· pequeno, médio e grande porte</span>
         <span>🔒 Coleta mínima de dados&nbsp;· LGPD</span>
@@ -3577,8 +3701,8 @@ body.is-scrolled .topbar{box-shadow:0 10px 30px rgba(11,34,57,.14)}
     <section class="proof reveal" aria-label="Arcantech: experiência, certificação, Indique e Ganhe e horário de funcionamento">
       <div class="proof-item proof-item--credential proof-item--credential-exp">
         <span class="proof-medal" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.2"/><path d="m9.6 9 1.8 1.8 3.2-3.4"/><path d="M8.6 13.4 7.2 21l4.8-2.6L16.8 21l-1.4-7.6"/></svg><span class="proof-check">✓</span></span>
-        <b>19&nbsp;<span>anos</span></b>
-        <p>de <strong>experiência prática</strong></p>
+        <b>Experiência</b>
+        <p>com <strong>anos de prática</strong> em serviços</p>
         <span class="proof-chip"><span>Suporte técnico e help&nbsp;desk</span></span>
       </div>
       <div class="proof-item proof-item--credential proof-item--credential-ccna">
@@ -3780,7 +3904,7 @@ body.is-scrolled .topbar{box-shadow:0 10px 30px rgba(11,34,57,.14)}
     </footer>
   </div>
   <div class="wrap hero-actions">
-    <button class="btn btn-app-install" type="button" data-go="aplicativo"><span aria-hidden="true">⬇</span> Aplicativo de Chamado Arcan Tech</button>
+    <button class="btn btn-app-install" type="button" data-go="aplicativo"><span aria-hidden="true">⬇</span> Aplicativo de Chamados Arcantech</button>
   </div>
   <div class="wrap promo-strip">
     <div class="promo-ticker" aria-label="Desconto de 10% para clientes cadastrados no site e no aplicativo">
@@ -3866,7 +3990,7 @@ body.is-scrolled .topbar{box-shadow:0 10px 30px rgba(11,34,57,.14)}
       <a class="btn btn-wa wa" target="_blank" rel="noopener" data-msg="Olá, Arcantech! Preciso de suporte N1/N2 em tempo real. Pode me atender agora?">⚡ Suporte N1/N2 em tempo real&nbsp;· segunda a sexta‑feira, 08:00 às 18:00</a>
     </div>
     <div class="page-footer">
-      <button class="btn btn-app-install" type="button" data-go="aplicativo"><span aria-hidden="true">⬇</span> Aplicativo de Chamado Arcan Tech</button>
+      <button class="btn btn-app-install" type="button" data-go="aplicativo"><span aria-hidden="true">⬇</span> Aplicativo de Chamados Arcantech</button>
       <div class="promo-ticker" aria-label="Desconto de 10% para clientes cadastrados no site e no aplicativo">
         <div class="promo-track" aria-hidden="true">
           <span>Desconto de <b>10%</b> para clientes cadastrados no site e no aplicativo</span>
@@ -3898,7 +4022,7 @@ body.is-scrolled .topbar{box-shadow:0 10px 30px rgba(11,34,57,.14)}
       <a class="btn btn-wa wa" target="_blank" rel="noopener" data-msg="Olá, Arcantech! Quero atendimento ao cliente: não achei o que procuro no catálogo. Pode me atender agora?">Atendimento ao cliente&nbsp;· segunda a sexta‑feira, 08:00 às 18:00</a>
     </div>
     <div class="page-footer">
-      <button class="btn btn-app-install" type="button" data-go="aplicativo"><span aria-hidden="true">⬇</span> Aplicativo de Chamado Arcan Tech</button>
+      <button class="btn btn-app-install" type="button" data-go="aplicativo"><span aria-hidden="true">⬇</span> Aplicativo de Chamados Arcantech</button>
       <div class="promo-ticker" aria-label="Desconto de 10% para clientes cadastrados no site e no aplicativo">
         <div class="promo-track" aria-hidden="true">
           <span>Desconto de <b>10%</b> para clientes cadastrados no site e no aplicativo</span>
@@ -3998,7 +4122,7 @@ body.is-scrolled .topbar{box-shadow:0 10px 30px rgba(11,34,57,.14)}
       <a class="btn btn-wa wa" target="_blank" rel="noopener" data-msg="Olá, Arcantech! Quero atendimento ao cliente. Pode me atender agora? Se for serviço programado, eu seleciono no catálogo de serviços do site e gero a ordem.">Atendimento ao cliente&nbsp;· segunda a sexta‑feira, 08:00 às 18:00</a>
     </div>
     <div class="page-footer">
-      <button class="btn btn-app-install" type="button" data-go="aplicativo"><span aria-hidden="true">⬇</span> Aplicativo de Chamado Arcan Tech</button>
+      <button class="btn btn-app-install" type="button" data-go="aplicativo"><span aria-hidden="true">⬇</span> Aplicativo de Chamados Arcantech</button>
       <div class="promo-ticker" aria-label="Desconto de 10% para clientes cadastrados no site e no aplicativo">
         <div class="promo-track" aria-hidden="true">
           <span>Desconto de <b>10%</b> para clientes cadastrados no site e no aplicativo</span>
@@ -4082,7 +4206,7 @@ body.is-scrolled .topbar{box-shadow:0 10px 30px rgba(11,34,57,.14)}
     </div>
   </div>
   <div class="wrap"><div class="page-footer">
-      <button class="btn btn-app-install" type="button" data-go="aplicativo"><span aria-hidden="true">⬇</span> Aplicativo de Chamado Arcan Tech</button>
+      <button class="btn btn-app-install" type="button" data-go="aplicativo"><span aria-hidden="true">⬇</span> Aplicativo de Chamados Arcantech</button>
       <div class="promo-ticker" aria-label="Desconto de 10% para clientes cadastrados no site e no aplicativo">
         <div class="promo-track" aria-hidden="true">
           <span>Desconto de <b>10%</b> para clientes cadastrados no site e no aplicativo</span>
@@ -4183,7 +4307,7 @@ body.is-scrolled .topbar{box-shadow:0 10px 30px rgba(11,34,57,.14)}
       <button class="btn btn-grad btn-sm" type="button" data-go="confianca">Regras</button>
     </div>
     <div class="page-footer">
-      <button class="btn btn-app-install" type="button" data-go="aplicativo"><span aria-hidden="true">⬇</span> Aplicativo de Chamado Arcan Tech</button>
+      <button class="btn btn-app-install" type="button" data-go="aplicativo"><span aria-hidden="true">⬇</span> Aplicativo de Chamados Arcantech</button>
       <div class="promo-ticker" aria-label="Desconto de 10% para clientes cadastrados no site e no aplicativo">
         <div class="promo-track" aria-hidden="true">
           <span>Desconto de <b>10%</b> para clientes cadastrados no site e no aplicativo</span>
@@ -4288,7 +4412,7 @@ body.is-scrolled .topbar{box-shadow:0 10px 30px rgba(11,34,57,.14)}
       </div>
     </div>
     <div class="page-footer">
-      <button class="btn btn-app-install" type="button" data-go="aplicativo"><span aria-hidden="true">⬇</span> Aplicativo de Chamado Arcan Tech</button>
+      <button class="btn btn-app-install" type="button" data-go="aplicativo"><span aria-hidden="true">⬇</span> Aplicativo de Chamados Arcantech</button>
       <div class="promo-ticker" aria-label="Desconto de 10% para clientes cadastrados no site e no aplicativo">
         <div class="promo-track" aria-hidden="true">
           <span>Desconto de <b>10%</b> para clientes cadastrados no site e no aplicativo</span>
@@ -4750,7 +4874,7 @@ body.is-scrolled .topbar{box-shadow:0 10px 30px rgba(11,34,57,.14)}
       <article class="security-card"><h3>✉ Consentimento e descadastro</h3><p>Promoção e mensagem de data comemorativa só para quem autorizou, conforme a LGPD. Descadastro a qualquer momento pelo WhatsApp ou e‑mail, sem burocracia e sem perder o atendimento normal.</p></article>
     </div>
       <div class="page-footer">
-      <button class="btn btn-app-install" type="button" data-go="aplicativo"><span aria-hidden="true">⬇</span> Aplicativo de Chamado Arcan Tech</button>
+      <button class="btn btn-app-install" type="button" data-go="aplicativo"><span aria-hidden="true">⬇</span> Aplicativo de Chamados Arcantech</button>
       <div class="promo-ticker" aria-label="Desconto de 10% para clientes cadastrados no site e no aplicativo">
         <div class="promo-track" aria-hidden="true">
           <span>Desconto de <b>10%</b> para clientes cadastrados no site e no aplicativo</span>
@@ -4960,7 +5084,7 @@ body.is-scrolled .topbar{box-shadow:0 10px 30px rgba(11,34,57,.14)}
       <a class="btn btn-wa wa" target="_blank" rel="noopener" data-msg="Olá, Arcantech! Preciso de SUPORTE IMEDIATO. Pode me atender agora?">⚡ Suporte&nbsp;· segunda a sexta‑feira, 08:00 às 18:00</a>
     </div>
       <div class="page-footer">
-      <button class="btn btn-app-install" type="button" data-go="aplicativo"><span aria-hidden="true">⬇</span> Aplicativo de Chamado Arcan Tech</button>
+      <button class="btn btn-app-install" type="button" data-go="aplicativo"><span aria-hidden="true">⬇</span> Aplicativo de Chamados Arcantech</button>
       <div class="promo-ticker" aria-label="Desconto de 10% para clientes cadastrados no site e no aplicativo">
         <div class="promo-track" aria-hidden="true">
           <span>Desconto de <b>10%</b> para clientes cadastrados no site e no aplicativo</span>
@@ -5136,7 +5260,7 @@ body.is-scrolled .topbar{box-shadow:0 10px 30px rgba(11,34,57,.14)}
         <div class="anuncie">
       <div class="tx">
         <b>📣 Anuncie aqui&nbsp;· Destaque sua marca</b>
-        <p>Sua empresa em destaque no site da Arcantech&nbsp;— para MEI, ME e empresas de pequeno, médio e grande porte manterem a marca ativa como referência para quem procura tecnologia. Site de profissional com certificação Cisco CCNA e 19 anos de suporte técnico&nbsp;— credibilidade que aparece junto da sua marca. Sua marca só é publicada com a sua autorização expressa.</p>
+        <p>Sua empresa em destaque no site da Arcantech&nbsp;— para MEI, ME e empresas de pequeno, médio e grande porte manterem a marca ativa como referência para quem procura tecnologia. Site de profissional com certificação Cisco CCNA e ampla experiência em serviços de suporte técnico&nbsp;— credibilidade que aparece junto da sua marca. Sua marca só é publicada com a sua autorização expressa.</p>
       </div>
       <div class="preco">a partir de R$&nbsp;49/mês<small>valor de referência&nbsp;· sem compromisso</small></div>
       <a class="btn btn-grad btn-sm wa" target="_blank" rel="noopener" data-msg="Olá, Arcantech! Tenho interesse no espaço ANUNCIE AQUI / Destaque sua marca no site. Pode me passar como funciona e os valores?">Anunciar</a>
@@ -5163,7 +5287,7 @@ body.is-scrolled .topbar{box-shadow:0 10px 30px rgba(11,34,57,.14)}
       </div>
     </div>
       <div class="page-footer">
-      <button class="btn btn-app-install" type="button" data-go="aplicativo"><span aria-hidden="true">⬇</span> Aplicativo de Chamado Arcan Tech</button>
+      <button class="btn btn-app-install" type="button" data-go="aplicativo"><span aria-hidden="true">⬇</span> Aplicativo de Chamados Arcantech</button>
       <div class="promo-ticker" aria-label="Desconto de 10% para clientes cadastrados no site e no aplicativo">
         <div class="promo-track" aria-hidden="true">
           <span>Desconto de <b>10%</b> para clientes cadastrados no site e no aplicativo</span>
@@ -5400,7 +5524,9 @@ body.is-scrolled .topbar{box-shadow:0 10px 30px rgba(11,34,57,.14)}
       if(j===next) s.scrollTop=0;
     });
     document.querySelectorAll(".menu [data-go]").forEach(function(b){
-      b.classList.toggle("on",b.getAttribute("data-go")===screens[next].id);
+      var on=b.getAttribute("data-go")===screens[next].id;
+      b.classList.toggle("on",on);
+      if(on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
     });
     document.querySelectorAll(".menu-group").forEach(function(g){
       var hit=false;
@@ -5437,13 +5563,27 @@ body.is-scrolled .topbar{box-shadow:0 10px 30px rgba(11,34,57,.14)}
     menuToggle.setAttribute("aria-expanded","false");
   }
   document.querySelectorAll(".menu-parent").forEach(function(btn){
+    var g=btn.closest(".menu-group"), sub=g.querySelector(".submenu");
+    function openSub(open){
+      if(open) closeSubmenus(g);
+      sub.hidden=!open;
+      g.classList.toggle("open",open);
+      btn.setAttribute("aria-expanded",open?"true":"false");
+    }
+    /* desktop: passar o mouse (ou focar) abre o submenu agrupado;
+       tocar no nome leva direto à página principal do grupo.
+       celular: tocar no nome abre/fecha o grupo no Menu. */
+    if(window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+      g.addEventListener("mouseenter",function(){ openSub(true); });
+      g.addEventListener("mouseleave",function(){ openSub(false); });
+      btn.addEventListener("focus",function(){ openSub(true); });
+    }
     btn.addEventListener("click",function(e){
       e.stopPropagation();
-      var g=btn.closest(".menu-group"), sub=g.querySelector(".submenu"), willOpen=sub.hidden;
-      closeSubmenus(g);
-      sub.hidden=!willOpen;
-      g.classList.toggle("open",willOpen);
-      btn.setAttribute("aria-expanded",willOpen?"true":"false");
+      var mobile=window.matchMedia("(max-width:880px)").matches;
+      if(mobile){ openSub(sub.hidden); return; }
+      openSub(false);
+      goSection(btn.getAttribute("data-go-main"));
     });
   });
   menuToggle.addEventListener("click",function(e){
@@ -7663,13 +7803,42 @@ body.is-scrolled .topbar{box-shadow:0 10px 30px rgba(11,34,57,.14)}
     }
   });
 
+
+  /* ---- olhinho mostrar/ocultar senha ----
+     Login do aplicativo e os dois campos de cadastro (e os demais
+     campos de senha do site, no mesmo padrão): tocar mostra,
+     tocar de novo oculta. A senha nunca sai da tela do cliente. */
+  document.querySelectorAll('input[type="password"]').forEach(function(inp){
+    if(inp.closest(".pw-wrap")) return;
+    var wrap=document.createElement("span"); wrap.className="pw-wrap";
+    inp.parentNode.insertBefore(wrap,inp); wrap.appendChild(inp);
+    var eye=document.createElement("button");
+    eye.type="button"; eye.className="pw-eye";
+    eye.setAttribute("aria-label","Mostrar senha");
+    eye.setAttribute("aria-pressed","false");
+    eye.innerHTML='<svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>'+
+      '<svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 6.2A9.8 9.8 0 0 1 12 6c6.5 0 10 6 10 6a17.6 17.6 0 0 1-3.2 3.7M6.6 6.9A16.9 16.9 0 0 0 2 12s3.5 6 10 6c1.5 0 2.9-.3 4.1-.8"/></svg>';
+    eye.addEventListener("click",function(){
+      var show=inp.type==="password";
+      inp.type=show?"text":"password";
+      eye.setAttribute("aria-pressed",show?"true":"false");
+      eye.setAttribute("aria-label",show?"Ocultar senha":"Mostrar senha");
+      inp.focus();
+    });
+    wrap.appendChild(eye);
+  });
+
   /* ---- barra fixa de especialista + voltar ao topo ---- */
   var specBar=document.getElementById("specBar"), backTop=document.getElementById("backTop");
   function syncSpecBar(){
     var id=screens[cur] ? screens[cur].id : "";
+    var sc=screens[cur];
     var modalOpen=!!document.querySelector(".modal-back.show");
+    /* a barra flutuante só entra depois de rolar: na abertura ela
+       nunca cobre preço, cartão ou botão da primeira tela */
     var showBar=id!=="orcamento" && id!=="aplicativo" && !modalOpen &&
-      !searchOverlay.classList.contains("open");
+      !searchOverlay.classList.contains("open") &&
+      !!sc && sc.scrollTop>420;
     specBar.classList.toggle("show",showBar);
   }
   var screenObserver=new MutationObserver(function(){ syncSpecBar(); restartSolBar(); });
@@ -7681,6 +7850,7 @@ body.is-scrolled .topbar{box-shadow:0 10px 30px rgba(11,34,57,.14)}
   screens.forEach(function(sc){
     sc.addEventListener("scroll",function(){
       backTop.classList.toggle("show",sc.classList.contains("on") && sc.scrollTop>600);
+      if(sc.classList.contains("on")) syncSpecBar();
     },{passive:true});
   });
   backTop.addEventListener("click",function(){
@@ -7725,24 +7895,7 @@ body.is-scrolled .topbar{box-shadow:0 10px 30px rgba(11,34,57,.14)}
     });
   }
 
-  /* ---- contadores da prova + revelação ao rolar ---- */
-  function animateCount(el,target,suffix){
-    if(reduced){ el.firstChild.textContent=target+"\u00a0"; return; }
-    var start=null;
-    function step(ts){
-      if(!start) start=ts;
-      var p=Math.min(1,(ts-start)/1100), v=Math.round(target*(1-Math.pow(1-p,3)));
-      el.firstChild.textContent=v+suffix;
-      if(p<1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  var proofNums=document.querySelectorAll(".proof-item b");
-  if(proofNums.length>=1){
-    setTimeout(function(){
-      animateCount(proofNums[0],19,"\u00a0");
-    },350);
-  }
+  /* ---- revelação ao rolar ---- */
   if(!reduced && "IntersectionObserver" in window){
     document.documentElement.classList.add("js-reveal");
     var inicioEl=document.getElementById("inicio");
@@ -7918,5 +8071,5 @@ body.is-scrolled .topbar{box-shadow:0 10px 30px rgba(11,34,57,.14)}
   start();
 })();
 </script>
-<style>.pass-wrap{position:relative}.pass-eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;cursor:pointer;font-size:15px;padding:4px;color:#12234A}</style><script>function togglePassEye(b){var i=b.previousElementSibling;i.type=i.type==="password"?"text":"password";b.textContent=i.type==="password"?"👁":"🙈"}document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll('input[type="password"]').forEach(function(i){var w=document.createElement("div");w.className="pass-wrap";i.parentNode.insertBefore(w,i);w.appendChild(i);i.style.paddingRight="38px";var b=document.createElement("button");b.type="button";b.className="pass-eye";b.textContent="👁";b.setAttribute("aria-label","Mostrar ou ocultar senha");b.onclick=function(){togglePassEye(b)};w.appendChild(b)})});</script></body>
+</body>
 </html>
